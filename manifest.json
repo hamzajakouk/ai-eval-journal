@@ -1,0 +1,24 @@
+{
+  "name": "The AI Eval Morning Journal",
+  "short_name": "Eval Journal",
+  "description": "60-Day Caf\u00e9-Style Daily Briefing on AI Evaluation",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F3E9",
+  "theme_color": "#1E1B18",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
