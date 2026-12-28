@@ -1,0 +1,117 @@
+{
+  "day": 3,
+  "date": "2026-12-30",
+  "week": 1,
+  "phase": "Phase 1: Analyze",
+  "headline": "Four Hundred Test Questions, and All of Them the Same",
+  "deck": "Ask a model for diverse test queries and it will hand you variations on the average user. Coverage has to be designed first, one dimension at a time, and only then written up as prose.",
+  "read_time_minutes": 17,
+  "source": "Evals for AI Engineers Ch. 2",
+  "sections": [
+    {
+      "kicker": "I. THE CORE IDEA",
+      "heading": "Draw the Map Before You Send the Surveyors",
+      "paragraphs": [
+        "The first two editions gave the same instruction: read your traces. That raises an awkward question for anyone whose product has not launched, or whose logs contain little beyond colleagues typing 'test'. Which traces? The usual answer is to ask a language model for a hundred realistic user questions. It takes a minute, and the result looks like a dataset.",
+        "It is closer to a single question asked a hundred times. A model prompted for 'diverse' queries drifts towards the most probable ones: polite, grammatical, complete, and about the feature mentioned first in the prompt. The wording varies while the **situation** stays put. Since failures usually depend on the situation, such a set can be large and still probe almost nothing.",
+        "The remedy is to separate two jobs that the lazy prompt merges: deciding **what to cover** and deciding **how to phrase it**. Start with **dimensions**, the axes along which inputs differ in ways likely to change how your system behaves. Three make a good starting set: the feature or task being requested, the persona doing the asking, and the scenario, meaning how clear, complete or well-founded the request is.",
+        "Give each dimension a handful of concrete values. Then pick one value from each to form a **tuple**. For a hotel-booking assistant, a tuple might be (change a reservation, travel agent managing a group, dates conflict with the hotel's minimum stay). That is not yet a query. It is a specification for one, short enough for a product manager to reject in three seconds because no travel agent would ever do that.",
+        "Only then does a model turn each approved tuple into natural language, ideally in a separate prompt. **The structure supplies the variety; the model supplies the voice.** You also gain something no pile of loose questions offers: every resulting trace carries labels saying which part of the map it came from. When failures appear, you can ask where they cluster."
+      ]
+    },
+    {
+      "kicker": "II. MENTAL MODEL & TRADE-OFFS",
+      "heading": "The Arithmetic of Coverage",
+      "paragraphs": [
+        "A dimension earns its place through a **hypothesis about failure**. 'Customer age' sounds like a persona attribute, but if nothing in the prompt, retrieval or tools responds to age, varying it buys only decoration. 'Whether the user has two accounts' sounds dull, yet it may decide whether the agent picks the right one. The test is simple: can you finish the sentence 'the system might break here because…'? If not, drop the axis.",
+        "Restraint matters because combinations multiply. Five dimensions with four values each yield 1,024 tuples, more than anyone will read with care. Yet many failures need only one or two conditions to coincide, a regularity that software testers have long exploited through **pairwise testing**. In that same five-by-four grid, a well-chosen set of just 16 tuples can include every possible pair of values at least once. Real constraints push the number up, and pairs will miss a bug that needs three conditions together. Still, the lesson holds: **coverage comes from choosing tuples well, and volume is a poor substitute.**",
+        "Now the caveat that catches statisticians and executives alike. A designed set is a **stress sample and not a population sample**. You have deliberately over-represented the odd corners, so its overall failure rate says nothing reliable about what users experience. A 30% failure rate on tuples may coexist with 5% in production, or with 50% if you guessed the corners wrongly. Use the set to discover which failures exist and where they gather. Estimating how often they occur needs real traffic, or at least credible weights for each cell."
+      ],
+      "table": {
+        "headers": [
+          "Dimension",
+          "Trap / Naive Approach",
+          "Eval-First Approach"
+        ],
+        "rows": [
+          [
+            "Starting point",
+            "'Generate 100 diverse user questions.'",
+            "Three to five axes, each tied to a suspected weakness."
+          ],
+          [
+            "Source of variety",
+            "The model's sampling temperature.",
+            "Deliberate combinations of values."
+          ],
+          [
+            "Personas",
+            "Biographies: 'Maria, 34, enjoys cycling.'",
+            "Differences in permissions, knowledge, goals or context."
+          ],
+          [
+            "Expert's role",
+            "Skims finished queries and finds them plausible.",
+            "Writes the first tuples and strikes out impossible ones."
+          ],
+          [
+            "Reading the results",
+            "One pass rate for the whole set.",
+            "Failures compared by dimension value."
+          ],
+          [
+            "Relationship to production",
+            "Treated as a forecast of live quality.",
+            "Treated as a map, corrected by real logs."
+          ]
+        ]
+      }
+    },
+    {
+      "kicker": "III. FAILURE AUTOPSY",
+      "heading": "The Benefits Assistant That Knew Only One Employee",
+      "paragraphs": [
+        "This case is a composite and its figures are illustrative. A manufacturer with staff in five countries builds a retrieval-based assistant to answer questions about leave, health cover, pensions and expenses. The policy library is well maintained. Having no user logs, the team asks a model for 400 diverse employee questions, grades the answers with help from human resources, and records a 96% pass rate. The assistant goes live everywhere at once.",
+        "Within three weeks, a part-time technician outside the headquarters country books holiday on the strength of an answer, then learns that they had been quoted the full-time allowance from headquarters. Similar cases follow. The team's first instinct is to blame retrieval and swap the embedding model. Its second, better instinct is to ask how 400 questions had missed this.",
+        "Two engineers and a benefits specialist sketch four dimensions: topic (four values), employment status (four, including part-time and fixed-term), country (five) and framing (three: precise, vague, or resting on a false premise). That makes 240 possible cells. They then sort the original 400 questions into the grid. The questions occupy 31 cells. Most name neither a country nor an employment status, and none contains a false premise. **The test set had not sampled the workforce. It had sampled one imaginary employee**, full-time, at headquarters, who always knew the name of the policy.",
+        "The specialist now picks 60 tuples, concentrating on combinations known to generate tickets. Each is turned into a question and run through the unchanged system. Seventeen fail. Of the 18 tuples covering part-time or fixed-term staff outside the headquarters country, 11 fail, or 61%. Among the other 42, six do, or 14%. Four of those six share a different trait: the question assumes an entitlement that does not exist, and the assistant obligingly explains how to claim it.",
+        "With the failures localised, the traces are quick to read. Headquarters documents are longer and more numerous, so they crowd out local ones whenever a question omits the country. And omit it people do, because employees rarely think to mention where they work. The assistant had access to that fact in the staff directory and had never been told to look it up. A new embedding model would have ranked the wrong country's documents with greater finesse.",
+        "The repair filters retrieval by the employee's country and contract type, and asks a question when either is unknown. The false-premise failures get a separate fix: the assistant must locate the entitlement before explaining the procedure. Note what the 60 tuples did not show. Nobody could say that 28% of employees were receiving bad answers, since the sample was built to find trouble. For that the team had to draw from live traffic. The tuples told them what to look for when they got there."
+      ]
+    },
+    {
+      "kicker": "IV. THE ARCHITECT'S PLAYBOOK",
+      "heading": "Six Rules for Building the Grid",
+      "bullets": [
+        "**Use the product before you model it:** Spend half an hour as an awkward user, and read support tickets if they exist. Good dimensions come from friction you have seen, and seldom from a whiteboard.",
+        "**Write the first 20 tuples by hand:** Do it with a domain expert. The arguments over which combinations are realistic will expose unwritten rules. Once the pattern is clear, let a model propose more and have the expert prune them.",
+        "**Generate in two steps:** Produce tuples first, then phrase each one separately. Asking for both at once lets the model slide back to its favourite situation.",
+        "**Protect the ugly inputs:** Models tidy up. Specify fragments, typos, missing details and mistaken assumptions as values in their own right, and check that they survive the phrasing step. A 'vague' query that politely lists every relevant fact is a failed query.",
+        "**Synthesize inputs, never the evidence:** Run each query through the real pipeline, with real retrieval and tools in a safe environment. Invented outputs show you how the generator imagines your system, which is no help at all.",
+        "**Treat the grid as provisional:** When production logs arrive, tag a sample against your dimensions. Traffic that fits no cell reveals a missing axis. Cells that never fill may be fantasy, or may be users who have already given up."
+      ]
+    },
+    {
+      "kicker": "V. APPLY IT TO YOUR WORK TODAY",
+      "heading": "Sketch Your Own Grid in Twenty Minutes",
+      "bullets": [
+        "Choose one pipeline and write down three dimensions with three or four values each. Beside each dimension, finish the sentence 'the system might break here because…'. Which axis could you not justify, and which did you leave out because testing it would be inconvenient?",
+        "Take your existing test set and place 30 examples in that grid. How many cells are occupied? If most examples crowd into a few, your current pass rate describes **those cells** and very little else.",
+        "For document extraction, the 'persona' is often the document itself. Consider an invoice reader: supplier layout, scan quality, number of tax rates, and whether the page is an invoice or a credit note. Which **pair** of those conditions has never appeared together in your tests?",
+        "For a tool-calling agent, add a dimension for the state of the world: the record is missing, two records match, the service times out, the user lacks permission. How many of your test cases assume that everything behind the agent works perfectly?",
+        "Synthetic data has limits. Where realism depends on specialist language, sensitive circumstances or groups you know poorly, a model's impression may be a caricature. Which of your cells should be filled only by **real examples or real experts**?"
+      ]
+    }
+  ],
+  "margin_check": [
+    "Why does asking a model for 'diverse' queries usually vary the wording more than the situation?",
+    "What can a failure rate on designed tuples tell you, and what can it never tell you without production data?",
+    "Which single tuple would you least like a senior stakeholder to try on your system tomorrow?"
+  ],
+  "eval_metadata": {
+    "writer_model": "claude-opus-5-6",
+    "judge_model": "claude-opus-5-6 (self-gate)",
+    "judge_passed": true,
+    "word_count": 1721
+  }
+}
