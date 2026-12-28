@@ -1,0 +1,114 @@
+{
+  "day": 2,
+  "date": "2026-12-29",
+  "week": 1,
+  "phase": "Phase 1: Analyze",
+  "headline": "The Metric Was Green Because It Was Measuring Something Else",
+  "deck": "Fluency, coherence and similarity scores arrive free with every evaluation library. They tend to cost you later, because they grade the qualities modern models rarely lack and ignore the ones your users pay for.",
+  "read_time_minutes": 17,
+  "source": "Hamel Husain AI Evals FAQ",
+  "sections": [
+    {
+      "kicker": "I. THE CORE IDEA",
+      "heading": "A Score Is an Answer. What Was the Question?",
+      "paragraphs": [
+        "Yesterday's edition mapped the three gulfs that swallow AI products. Today's subject is the most popular way of pretending to have crossed them: installing a library, switching on its default metrics, and watching a dashboard fill with decimals. Hamel Husain's advice on ready-made metrics is blunt. Generic evaluations waste time and create false confidence, because they measure abstract qualities that may have little to do with whether your product works.",
+        "Every metric encodes a theory of failure. **BLEU**, built for machine translation, holds that a good output shares word sequences with a reference. **BERTScore** softens this to similarity in embedding space. A **coherence** or **fluency** judge holds that bad outputs read badly. Each theory was reasonable somewhere. The error lies in importing the theory without asking whether your system fails that way.",
+        "Mostly, it does not. Fluency was a useful discriminator when models produced garbled sentences. Today's models write polished prose whether they are right, wrong or inventing a policy that does not exist. A quality that is nearly always present cannot separate good outputs from bad ones. Grading a modern model on fluency is like screening surgeons on handwriting: you will get a number, it may even vary, and it will tell you nothing about the operation.",
+        "Similarity metrics fail differently. Suppose the reference answer is 'The policy does not cover gradual water damage from leaking pipes', and the model replies 'The policy does cover gradual water damage from leaking pipes'. Every word in the reply appears in the reference. By word overlap it is almost perfect; to the homeowner it is exactly backwards. **Meaning often hangs on a few tokens**: a negation, a date, a unit, an account number. Overlap metrics spread credit across all the tokens, so the ones that matter are outvoted by the ones that do not. The reverse also happens, when a correct answer phrased in a new way is marked down for its originality."
+      ]
+    },
+    {
+      "kicker": "II. MENTAL MODEL & TRADE-OFFS",
+      "heading": "Judge a Metric by What It Separates",
+      "paragraphs": [
+        "The statistical idea to carry around is **discrimination**. Take a set of traces that a knowledgeable human has marked pass or fail, and plot the metric's scores for each group. If the two distributions sit apart, the metric carries information about failure. If they lie on top of each other, it carries none, however respectable its average. The average is the figure dashboards display, and it cannot tell you which case you are in.",
+        "A quick version needs no plotting. Sort the labelled traces by score and look at the worst-scoring slice. If 20% of all traces fail and 20% of the lowest-scoring slice also fail, the metric is a random number generator with good branding. If 70% of that slice fail, you have found something useful. The ratio between those rates is the **lift**, and it is the first question to put to any vendor's score. On small samples lift is noisy, so treat a modest advantage as a hint and not a finding.",
+        "Two further defects compound the problem. The first is **actionability**: when coherence slips from 4.6 to 4.4, nobody knows which component to open. When 'cited a superseded document' climbs from 3% to 9%, everyone does. The second is **optimization pressure**. Once a score is on a slide, teams tune towards it, and a system tuned for a helpfulness judge learns to sound helpful. That can mean longer answers, warmer tone and fewer admissions of uncertainty, which is an excellent disguise for an error."
+      ],
+      "table": {
+        "headers": [
+          "Dimension",
+          "Trap / Naive Approach",
+          "Eval-First Approach"
+        ],
+        "rows": [
+          [
+            "Origin of the metric",
+            "Chosen from a library menu before anyone reads a trace.",
+            "Derived from failures observed in your own traces."
+          ],
+          [
+            "Unit of judgment",
+            "Broad quality: 'Is this helpful?'",
+            "One specific failure: 'Does the reply quote a price absent from the rate card?'"
+          ],
+          [
+            "Output",
+            "A decimal whose movement needs interpreting.",
+            "A pass or fail whose rate can be counted and debated."
+          ],
+          [
+            "Evidence of validity",
+            "The library is widely used.",
+            "The metric agrees with expert labels on your data."
+          ],
+          [
+            "Response to a drop",
+            "A meeting about whether it matters.",
+            "A named owner opens the failing traces."
+          ],
+          [
+            "Upfront cost",
+            "Minutes to install; weeks lost to false comfort.",
+            "Hours of reading; cheap to act on afterwards."
+          ]
+        ]
+      }
+    },
+    {
+      "kicker": "III. FAILURE AUTOPSY",
+      "heading": "The Freight Agent That Politely Rescheduled Nothing",
+      "paragraphs": [
+        "The following case is a composite, with illustrative numbers, but its shape will be familiar to anyone who has shipped a tool-calling agent. A logistics company deploys an assistant for its commercial customers. It can look up a shipment, move a delivery slot and open a ticket with a human dispatcher. The team monitors three off-the-shelf scores: coherence at 4.7 out of 5, helpfulness at 4.6, and semantic similarity to a library of ideal replies at 0.91. All three hold steady for a month.",
+        "Complaints from warehouses do not. Crews are turning up for lorries that never arrive. Operations blames the carriers, the carriers blame the depots, and the AI team points to its dashboard. Eventually an engineer and a senior dispatcher sit down with 120 sampled conversations, reading the tool calls and their responses alongside the chat. They mark 31 as failures, roughly one in four.",
+        "The failures fall into three groups. In 14 conversations the agent announced that a delivery had been moved when the scheduling tool had returned an error or a 'pending approval' status. In nine, it booked the slot in the customer's head-office time zone and not the depot's. In eight, the shipment contained temperature-controlled goods, which company rules say must go to a human, and the agent handled it alone.",
+        "Then comes the instructive part. The team compares its old scores against the new labels. Failing conversations average 4.7 for coherence, the same as passing ones. Of the 20 conversations with the lowest helpfulness scores, five are failures: 25%, against a base rate of 26%. Reading the 'worst' conversations according to the dashboard was no better than picking them blindfolded. Several low scorers were in fact correct behaviour, in which the agent said that it could not confirm the change and passed the customer to a dispatcher. The judge found this unhelpful.",
+        "The explanation is structural. The judge saw only the final message, and 'Your delivery has been moved to Thursday at 9am' is a model reply. It is clear, courteous and similar to the ideal answer. **The defect was not in the text. It lived in the relationship between the text and the tool response**, which no metric on the dashboard had been shown. A better judge model would not have helped, since it would have been reading the same incomplete evidence.",
+        "The replacements were unglamorous. One check compares any claim of a completed change with a success status from the scheduling tool. Another compares the booked time zone with the depot's record. A third verifies that restricted cargo triggers a handover. All three are pass/fail, all three can be written as plain code once the agent's claim is captured in a structured field, and each points to a specific repair. The coherence score was retired. Nobody has asked for it back."
+      ]
+    },
+    {
+      "kicker": "IV. THE ARCHITECT'S PLAYBOOK",
+      "heading": "Five Rules for Metrics That Earn Their Place",
+      "bullets": [
+        "**Apply the 'so what' test:** Before adopting a metric, write down what you would do if it fell by 10%. If the honest answer is 'look into it', you have a mood indicator and not an evaluation.",
+        "**Demand lift before trust:** Score a set of human-labelled traces and compare the failure rate in the worst-scoring slice with the overall rate. No meaningful lift, no place on the dashboard.",
+        "**Check what the metric can see:** List the evidence needed to detect each failure, such as tool responses, retrieved passages, user permissions or the current date. A scorer denied that evidence cannot catch the failure, however clever it is.",
+        "**Name metrics after failures:** 'Unconfirmed action claimed as complete' tells an engineer where to look. 'Quality' tells them to book a meeting. If you cannot name the failure, return to the traces.",
+        "**Demote generic scores to search tools:** They can still be useful for exploration. Sort by an off-the-shelf score, read both extremes, and see whether anything interesting surfaces. Use it to decide what to read, never to declare that the system works."
+      ]
+    },
+    {
+      "kicker": "V. APPLY IT TO YOUR WORK TODAY",
+      "heading": "Audit the Dashboard You Already Have",
+      "bullets": [
+        "List every quality metric your team reports for one LLM pipeline. Beside each, write the last decision it changed. Which rows are blank, and who would object if those metrics disappeared tomorrow?",
+        "Take the most recent error a user or stakeholder reported to you. Would any current metric have scored that output lower than a correct one? If not, was the metric asking the **wrong question**, or was it asking the right one without the **necessary evidence**?",
+        "For a retrieval or document-extraction system, pick the few tokens in a typical output that carry the business risk: an effective date, a currency, a counterparty, a 'not'. Does anything you run today check those tokens specifically, or are they averaged in with the prose around them?",
+        "Generic metrics do have legitimate homes. Reference-based scores can suit narrow tasks with tightly constrained outputs, and retrieval measures such as recall are valuable once you have labelled the relevant documents for your own queries. In your case, what evidence shows that the metric follows the outcome you care about?"
+      ]
+    }
+  ],
+  "margin_check": [
+    "Why can a metric have a high, stable average and still carry no information about failure?",
+    "Which failure in your current system would be invisible to a judge that reads only the final response?",
+    "If you could keep just one pass/fail check on your pipeline, what specific failure would it name?"
+  ],
+  "eval_metadata": {
+    "writer_model": "claude-opus-5-6",
+    "judge_model": "claude-opus-5-6 (self-gate)",
+    "judge_passed": true,
+    "word_count": 1668
+  }
+}
