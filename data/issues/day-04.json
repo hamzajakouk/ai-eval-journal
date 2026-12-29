@@ -1,0 +1,118 @@
+{
+  "day": 4,
+  "date": "2026-12-31",
+  "week": 1,
+  "phase": "Phase 1: Analyze",
+  "headline": "The Log Said Success. The Trace Would Have Said Why Not",
+  "deck": "An answer tells you that something went wrong; only a complete trace tells you where. Record what each step actually saw, or every later evaluation will be guesswork.",
+  "read_time_minutes": 17,
+  "source": "Evals for AI Engineers Ch. 2",
+  "sections": [
+    {
+      "kicker": "I. THE CORE IDEA",
+      "heading": "Keep the Evidence, All of It, in Order",
+      "paragraphs": [
+        "Yesterday we designed the inputs worth sending. Today's question is what to keep when they come back. Most teams keep the user's message and the final reply, because those are the parts people see. That is a record of a crime and its victim, with everything in between left out.",
+        "A **trace** is the full, ordered record of what a system did to turn one request into one result. It is made of **spans**, each covering a single step: a model call, a search, a tool invocation, a parsing job. Spans nest, so a planning step may contain three tool calls, one of which contains a retry. Several traces belonging to the same conversation form a **session**. The vocabulary comes from distributed systems, where engineers long ago learned that a slow page cannot be explained by staring at the page.",
+        "LLM applications need more from the idea. A conventional trace mostly asks how long each step took and whether it threw an error. An LLM pipeline can finish quickly, throw nothing and be wrong. Its characteristic failures are failures of **content**: the right function called with the wrong date, a relevant passage retrieved and then cut off, an empty search result treated as proof that nothing exists. A trace that stores only timings and status codes will show all of these as healthy.",
+        "So the standard is higher. For every step, a reader should be able to answer three questions: **What did this step receive? What did it produce? Under what configuration did it run?** If any answer is missing, the blame for a bad output can be narrowed to a neighbourhood but never to an address. The usual casualty is the first question, since teams store what they meant to send and seldom what was sent."
+      ]
+    },
+    {
+      "kicker": "II. MENTAL MODEL & TRADE-OFFS",
+      "heading": "Find the First Step That Went Wrong",
+      "paragraphs": [
+        "Picture the pipeline as a relay. Each runner takes the baton from the one before, and a fumble early on makes everyone afterwards look slow. Reading a trace means walking forward from the start and stopping at the **first upstream failure**: the earliest step whose output was wrong although its input was sound. Later errors are often just consequences. Without intermediate records you see only the last runner, who tends to be the model, and who tends to get the blame.",
+        "The arithmetic explains why this matters. If six steps each succeed 97% of the time, and failures are independent and never repaired downstream, the whole chain succeeds about 83% of the time. The final score reports the 17% shortfall. It cannot say whether six steps are slightly weak or one is dreadful, and those two diagnoses call for entirely different work.",
+        "One element deserves suspicion: **intermediate reasoning**. A model's stated plan or explanation is worth keeping when the provider exposes it, since it often shows a misread instruction or a false assumption. But it is testimony, and testimony can be mistaken. A model may give a tidy rationale that had little to do with its answer. Treat tool arguments and tool responses as physical evidence, and the reasoning as a witness statement to be checked against them.",
+        "Completeness has costs: storage, privacy exposure and the reader's patience. The sensible compromise is to capture richly, restrict access, expire raw content on a schedule, and give reviewers a view that folds away the noise. Dropping fields at the point of capture is the one economy you cannot reverse."
+      ],
+      "table": {
+        "headers": [
+          "Dimension",
+          "Trap / Naive Approach",
+          "Eval-First Approach"
+        ],
+        "rows": [
+          [
+            "Prompt",
+            "The template's name, or the template itself.",
+            "The fully rendered text sent to the model, plus the template version."
+          ],
+          [
+            "Retrieval",
+            "'Five chunks returned.'",
+            "The query used, chunk text, identifiers, ranks, scores and what survived truncation."
+          ],
+          [
+            "Tool calls",
+            "The function name and a success flag.",
+            "Exact arguments, the raw response, errors and retries."
+          ],
+          [
+            "Latency and cost",
+            "One total for the request.",
+            "Time and tokens per step, so an odd pause can be located."
+          ],
+          [
+            "Configuration",
+            "'It was whatever was live that week.'",
+            "Model version, settings, index version and code release on every trace."
+          ],
+          [
+            "Fallbacks",
+            "Handled quietly, because the request succeeded.",
+            "Recorded as events, with the reason and the path taken."
+          ]
+        ]
+      }
+    },
+    {
+      "kicker": "III. FAILURE AUTOPSY",
+      "heading": "The Covenant Reader That Behaved Whenever Anyone Watched",
+      "paragraphs": [
+        "This case is a composite with illustrative figures. A private-credit fund lends to several hundred mid-sized companies. Every quarter each borrower sends a compliance certificate, a PDF containing its debt, earnings and the ratio between them. If the ratio exceeds an agreed limit, the loan is in breach. The fund builds a pipeline to read the certificates: a layout parser turns each PDF into structured text, a model extracts the figures, and a rule compares the ratio with the limit.",
+        "After one quarter-end, an analyst notices that a borrower reported as comfortable is in fact over its limit. The extracted earnings figure is real, but it belongs to the previous year. The engineers open the log. It holds a file name, the final extracted fields, a total duration and the word 'success'. They run the certificate again and get the correct answer. They run it ten more times. It is correct every time.",
+        "With nothing else to go on, the team reaches for theories. One engineer suspects randomness and lowers the temperature, which was already near zero. Another adds a line to the prompt insisting on the current year. A third proposes a larger model. Each idea is plausible and none can be tested, because **the log cannot show what the model was looking at when it erred**. The prompt change ships. The problem is declared fixed, on the strength of a certificate that had been passing anyway.",
+        "Before the next quarter-end, a more sceptical colleague adds proper tracing: which parser ran, the text it produced, the rendered prompt, the raw model response and the time spent in each step. This time 640 certificates arrive over two days, and analysts check every one by hand. Twenty-two contain a wrong figure. The new prompt line has not saved them.",
+        "The traces settle the matter in an afternoon. The layout parser had a 30-second limit. Under quarter-end load it sometimes timed out, at which point the pipeline switched to a basic text extractor and carried on. Someone had added that fallback as a reliability measure, and it did keep the requests succeeding. It also flattened the tables. 'Current year' and 'prior year' headings drifted away from their columns, leaving the model with two earnings figures and no means of telling which was which. It chose one, confidently.",
+        "Now the pattern can be counted. The fallback handled 71 of the 640 certificates, and 17 of those were wrong: 24%. Of the 569 that went through the layout parser, five were wrong, or slightly under 1%. The reruns had looked perfect because they took place on quiet afternoons, when the parser never timed out. **The team had been testing a different pipeline from the one that failed**, and nothing in its records could have told it so.",
+        "The repair barely touches the model. Timed-out documents go back into a queue, since nobody needs a covenant result within the minute. If the fallback must be used, the output is marked and sent to an analyst. The five remaining errors, now visible as a separate group, turn out to involve restated accounts and get their own investigation. The prompt line stays in for a while, mostly out of embarrassment, and is then removed."
+      ]
+    },
+    {
+      "kicker": "IV. THE ARCHITECT'S PLAYBOOK",
+      "heading": "Six Rules for Traces Worth Reading",
+      "bullets": [
+        "**Store what was sent:** Save the rendered prompt after every variable is filled and every truncation applied. A template plus good intentions is a reconstruction, and reconstructions leave out the bug.",
+        "**Make every fallback loud:** Retries, timeouts, cached answers and substitute models all change which system the user met. Record each as a labelled event so that you can compare failure rates across paths.",
+        "**Stamp the versions:** Prompt, model, index and code release belong on every trace. Otherwise a shift in quality cannot be tied to the change that caused it.",
+        "**Keep empty and awkward results:** 'No records found', 'permission denied' and 'search service unavailable' mean different things. If the pipeline collapses them into one blank, the trace should still preserve the original.",
+        "**Decide the privacy rules first:** Traces gather personal and commercial secrets in one convenient place. Agree on redaction, access and retention before launch. Where possible, replace sensitive values with consistent placeholders, so that a reader can still see that two steps referred to the same customer.",
+        "**Design for the reader:** Give a domain expert the request, the evidence, the actions and the result on one readable page, with technical detail a click away. A trace only an engineer can decipher will be read only by engineers."
+      ]
+    },
+    {
+      "kicker": "V. APPLY IT TO YOUR WORK TODAY",
+      "heading": "Put One Trace on the Table",
+      "bullets": [
+        "Pull a single production trace from last week and try to explain its output to a colleague using only what was recorded. At which step do you first say 'it probably…'? That word marks your **first missing field**.",
+        "For a retrieval system, can you see the passages that actually reached the model, as distinct from those the search returned? If a reranker, a filter or a length limit sits between the two, which of them could discard the right answer **without leaving a mark**?",
+        "For a document pipeline, list every route a file can take: native text, scanned image, retry, substitute parser. Does your output say which route was used? If you have never compared error rates by route, which one would you bet on?",
+        "For a tool-calling agent, look at how errors come back. Does the model see the tool's real message, or a tidied version written by your own wrapper? Does the trace hold **both**?",
+        "Tomorrow's edition asks you to read 100 traces closely. What would you need to add today so that the hour is spent on judgment and not on detective work?"
+      ]
+    }
+  ],
+  "margin_check": [
+    "Why is rerunning a failed request a weak substitute for having recorded the original?",
+    "What is the difference between the last step that looks wrong and the first step that went wrong?",
+    "Which fallback in your own system could be degrading results today while every request reports success?"
+  ],
+  "eval_metadata": {
+    "writer_model": "claude-opus-5-6",
+    "judge_model": "claude-opus-5-6 (self-gate)",
+    "judge_passed": true,
+    "word_count": 1757
+  }
+}
