@@ -1,0 +1,118 @@
+{
+  "day": 5,
+  "date": "2027-01-01",
+  "week": 1,
+  "phase": "Phase 1: Analyze",
+  "headline": "Read a Hundred Traces Before You Name a Single Problem",
+  "deck": "A checklist can only find the failures you already imagined. Open coding means reading first, describing plainly what went wrong, and letting the categories wait until tomorrow.",
+  "read_time_minutes": 17,
+  "source": "Evals for AI Engineers Ch. 3",
+  "sections": [
+    {
+      "kicker": "I. THE CORE IDEA",
+      "heading": "Take Notes Like a Stranger in Town",
+      "paragraphs": [
+        "You now have inputs worth sending and traces worth keeping. The next step is the least glamorous in the whole discipline and probably the most valuable: sit down and read about a hundred of them. Most teams agree with this in principle, then build a dashboard.",
+        "When they do read, they tend to bring a form. It has columns for hallucination, relevance, tone and safety, and the reader ticks boxes. This feels rigorous. In fact it settles the most important question, **what kinds of failure exist here**, before anyone has looked. A problem without a column gets squeezed into the nearest one or passes unrecorded.",
+        "Social scientists met this difficulty long ago. An anthropologist who arrives in a village with a finished questionnaire will learn how the villagers answer questionnaires. The alternative, borrowed from a research tradition called grounded theory, is **open coding**: read the raw material, attach a short descriptive note to whatever strikes you, and let the concepts grow out of the notes. 'Coding' here means labelling and has nothing to do with software.",
+        "Applied to an LLM system, the procedure is modest. Read one trace from start to finish. Decide whether the outcome was acceptable, yes or no. If not, write a sentence or two saying what went wrong, in ordinary language, at the earliest step where it went wrong. Move to the next. You do not propose a fix, assign a severity or invent a category. **The product of the exercise is a pile of honest observations**, and at this stage a pile is exactly what you want."
+      ]
+    },
+    {
+      "kicker": "II. MENTAL MODEL & TRADE-OFFS",
+      "heading": "What a Good Note Looks Like, and When to Stop",
+      "paragraphs": [
+        "A good note passes a simple test: a colleague who has not seen the trace could picture the failure. 'Bad answer' fails. So does 'hallucination', which names a genre. 'Quoted a refund deadline of 60 days; the retrieved policy says 30' passes. The note records an **observation**, with its evidence. 'The model ignores policy documents' is an **inference**, and a premature one, since a single trace cannot tell you what the model habitually does. Keep the two apart and you can revise your theories later without rereading everything.",
+        "Why a hundred? The figure is a rule of thumb, but the arithmetic is friendly. In a random sample of 100, a failure that affects 5% of traffic will appear at least once with a probability of about 99%. One that affects 1% will appear with a probability of roughly 63%. Read only 30, and even the 5% failure is missed about a fifth of the time. So a hundred traces will introduce you to nearly every common problem and to some of the rare ones. If you never see a particular failure in 100 random traces, its true rate could still be as high as 3% or so. For a harmless quirk, that is reassuring. For a dangerous one, it is no comfort.",
+        "The better stopping rule is **saturation**: carry on until new traces stop producing new kinds of note. If the last 20 told you nothing you had not already written down, more of the same sample will teach you little. If trace 97 surprised you, keep going. Saturation applies only to the pool you drew from, however. Reading complaints until they become repetitive tells you about people who complain.",
+        "The price of working without a rubric is subjectivity. Your notes will reflect your expertise, your mood and your blind spots, and they cannot serve as a precise measurement. That is acceptable, because the purpose is discovery. Consistency comes later, once you know what you are trying to be consistent about."
+      ],
+      "table": {
+        "headers": [
+          "Dimension",
+          "Trap / Naive Approach",
+          "Eval-First Approach"
+        ],
+        "rows": [
+          [
+            "Starting point",
+            "A scorecard with ready-made failure types.",
+            "A blank notes field and a yes-or-no verdict."
+          ],
+          [
+            "Wording",
+            "'Hallucination', 'poor quality', 'off'.",
+            "What happened, at which step, against what evidence."
+          ],
+          [
+            "Several faults in one trace",
+            "List every flaw with equal weight.",
+            "Record the first one that led the rest astray."
+          ],
+          [
+            "Who reads",
+            "Whoever is free, or a language model.",
+            "Someone who knows what a good outcome is in this field."
+          ],
+          [
+            "Temptation at trace 12",
+            "Stop and fix the prompt.",
+            "Note it, keep reading, fix when the picture is whole."
+          ],
+          [
+            "When to stop",
+            "When the hour is up.",
+            "When fresh traces stop yielding fresh notes."
+          ]
+        ]
+      }
+    },
+    {
+      "kicker": "III. FAILURE AUTOPSY",
+      "heading": "The Repairs Agent and the Tenant With the Bucket",
+      "paragraphs": [
+        "This case is a composite and its figures are illustrative. A housing association with 20,000 homes deploys an agent to handle repair requests by text message. It can look up a property, check open jobs, grade a fault as emergency, urgent or routine, and book a tradesperson. Staff had been losing hours a day to this work, and the agent takes most of it over.",
+        "The team is conscientious about quality. It draws 100 random conversations and reviews them against a form with five headings: factual error, wrong tool, rude tone, policy breach, incomplete answer. To save time, a language model fills in the form and an engineer spot-checks it. Eight conversations are flagged. The engineers adjust the prompt for tone, report a 92% success rate and turn to other work.",
+        "The repairs manager is unconvinced, because emergency call-outs at night have been rising. The manager takes the same 100 conversations, a blank column and a day and a half. After 15 years of answering these calls, the manager marks 31 as failures. Six of them were on the original list. The other two flagged cases she waves through: the agent had been brisk, and the tenant had plainly been glad of it.",
+        "Her notes read nothing like the form. 'Tenant says water is coming through the light fitting but adds \"no rush, I've put a bucket under it\". Booked as routine, nine days.' 'Says the heating is \"a bit temperamental\". Mentions a newborn two messages later. Grade never revisited.' 'Apologises for bothering us, third report of the same leak. Treated as new.' By the fortieth trace she has begun to recognise something, and by the end 12 of the 31 notes describe a version of it. **Tenants play down their troubles, and the agent takes them at their word.**",
+        "No heading on the form could have caught this. The agent had made no factual error. It had used the right tool, in a pleasant tone, within a policy that told it to consider the tenant's description of urgency. A model filling in the form found nothing amiss, for the same reason the agent had: both read 'no rush' as information about the leak, when it was information about the tenant's manners. **The knowledge needed to see the failure was missing from the checklist, the judge and the agent alike.**",
+        "The remaining 19 notes are a mixture. Seven describe the agent asking for details the tenant had already supplied. Five concern duplicate bookings for a job already open. The last seven have little in common, and she leaves them that way. Nobody knows yet whether they are oddities or the first sightings of something larger.",
+        "What the team does next is instructive mainly for its restraint. It does not announce that 12% of all requests are under-graded. Twelve in a hundred is compatible with a true rate anywhere from about 7% to 20%, and one reader's judgment has yet to be tested against another's. But it does change the grading step straight away, because water in a light fitting is no place for statistical patience. The agent must now grade the physical facts and the people at risk, and is told to disregard the tenant's own view when it points downwards. The form with five headings is retired. Its replacement will be written from the notes."
+      ]
+    },
+    {
+      "kicker": "IV. THE ARCHITECT'S PLAYBOOK",
+      "heading": "Six Rules for a Productive Reading",
+      "bullets": [
+        "**Judge the outcome first, then explain it:** A plain pass or fail forces a decision. The sentence that follows supplies the nuance. If you cannot decide, write down why, because the hesitation often marks a requirement nobody has settled.",
+        "**Write before you theorise:** Quote the offending phrase, tool argument or passage. Notes tied to evidence survive a change of mind. Notes made of diagnosis have to be redone.",
+        "**Stop at the first real fault:** Once a wrong document has been fetched, the errors that follow are mostly echoes. Recording them all inflates the count and hides the cause.",
+        "**Begin with a random sample:** Complaints, low ratings and long conversations are useful supplements, and each comes with a slant. Start with a random draw so that quiet failures have a chance to appear, and label where any extra traces came from.",
+        "**Keep the machine out of the first pass:** A model can group your notes tomorrow or hunt for more examples of a pattern you have named. Asked to discover the failures alone, it tends to return familiar categories and to miss whatever depends on knowledge it lacks.",
+        "**Read in sittings of 20 or 25:** Attention fades, and tired readers pass things. After each sitting, glance back at your earliest verdicts. Your standard will have shifted as you learned, which is normal, and the first few usually need another look."
+      ]
+    },
+    {
+      "kicker": "V. APPLY IT TO YOUR WORK TODAY",
+      "heading": "Start With Twenty",
+      "bullets": [
+        "Draw 20 random traces from one pipeline and open a blank document beside them. Before you begin, write down the three failures you expect to find. When you finish, compare. **What appeared that was not on your list?**",
+        "Look at your current evaluation form or judge prompt. Where did its categories come from: your own traces, a library's defaults, or a meeting? Which of them has never once been ticked?",
+        "For a document-extraction pipeline, read the source page **before** the extracted fields. If you see the output first, you will tend to look for confirmation that it is right. What do you notice on the page that no field in your schema has room for?",
+        "For a tool-calling agent, look for conversations that ended politely and early. Did the user get what they came for, or did they give up? Which step would tell you?",
+        "Who in your organisation has the equivalent of 15 years on the telephones? What would it take to get a day and a half of their time, and what are you doing at the moment in place of asking?"
+      ]
+    }
+  ],
+  "margin_check": [
+    "Why does a ready-made list of failure types make some failures harder to see?",
+    "How would you rewrite the note 'the model hallucinated' so that a colleague could picture what happened?",
+    "What do your own users say out of politeness that your system might be taking literally?"
+  ],
+  "eval_metadata": {
+    "writer_model": "claude-opus-5-6",
+    "judge_model": "claude-opus-5-6 (self-gate)",
+    "judge_passed": true,
+    "word_count": 1814
+  }
+}
