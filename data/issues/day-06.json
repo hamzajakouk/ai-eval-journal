@@ -1,0 +1,119 @@
+{
+  "day": 6,
+  "date": "2027-01-02",
+  "week": 1,
+  "phase": "Phase 1: Analyze",
+  "headline": "Sort Your Failures by What Would Fix Them",
+  "deck": "A pile of honest notes is evidence, but nobody can act on a pile. Axial coding turns it into a short list of failure modes, each with a clear boundary and a plausible remedy.",
+  "read_time_minutes": 17,
+  "source": "Evals for AI Engineers Ch. 3",
+  "sections": [
+    {
+      "kicker": "I. THE CORE IDEA",
+      "heading": "From a Pile to a Map",
+      "paragraphs": [
+        "Yesterday ended with a stack of plain-language notes and a deliberate refusal to categorise them. Today the refusal ends. Forty separate observations cannot be assigned, counted or tracked, and a team handed all forty will fix whichever one it read last.",
+        "The next step is called **axial coding**. The name comes from the same grounded-theory tradition as open coding, and the image is of notes being arranged around an axis: a central problem, together with the conditions that produce it and the consequences that follow. In practice you lay the notes out, put together those that describe the same underlying fault, name each group and write down what belongs in it. The result is a **failure taxonomy**, usually of between five and ten modes.",
+        "The hard part is deciding what 'the same' means. Two notes can share a symptom and have nothing else in common. Two others can look unrelated and come from a single defect. A library could shelve its books by colour, and the shelves would be tidy, but no reader would find anything. A taxonomy also needs an organising principle, and for engineering purposes the best one is **the change that would make the failure go away**.",
+        "This gives a working test for every group. If you repaired one member, would you expect the others to improve too? If so, you probably have a **failure mode**. If each member would need its own repair, you have a label. 'Inaccurate' is a label. 'Quotes a price from an expired catalogue' is a failure mode, and you can already guess which part of the system to open."
+      ]
+    },
+    {
+      "kicker": "II. MENTAL MODEL & TRADE-OFFS",
+      "heading": "Lumpers, Splitters and the Right Number of Boxes",
+      "paragraphs": [
+        "Biologists have long divided themselves into lumpers, who see a few broad species, and splitters, who see many narrow ones. Every taxonomy session has both. The lumper offers three categories that cover everything and explain nothing. The splitter offers 25, most holding a single trace.",
+        "Arithmetic referees part of the dispute. Spread 40 failures over 20 categories and each holds two on average, too few to tell a pattern from a coincidence. Spread them over six and each holds six or seven, enough to compare examples and notice what they share. The rest is settled by action. **Split a category when its halves need different fixes; merge two when one fix would serve both.** Differences that change nothing about your response belong in the notes, where they do no harm.",
+        "Categories should also be **mutually exclusive**, so that each failure has one home. Real failures are untidy, and a bad search can lead to a wrong figure, a confident tone and an unhappy user. Exclusivity is therefore a convention that you impose. The rule from earlier this week does most of the work: file the trace under the first step that went wrong, and treat the rest as consequences. Without such a rule the same trace is counted three times, and the totals say more about your filing than about your system.",
+        "The set should be exhaustive too, which is easily arranged by keeping a box marked **unsorted**. An honest residue is a sign of health. Forcing the odd cases into a neighbouring group blurs a definition that was working. If the residue grows beyond about a fifth of the failures, though, read it again, because another mode is probably hiding there."
+      ],
+      "table": {
+        "headers": [
+          "Dimension",
+          "Trap / Naive Approach",
+          "Eval-First Approach"
+        ],
+        "rows": [
+          [
+            "Organising principle",
+            "How the output looks: wrong, vague, odd.",
+            "What went wrong first, and what would repair it."
+          ],
+          [
+            "Category name",
+            "An abstract noun, such as 'hallucination'.",
+            "A short phrase with a verb: 'cites a withdrawn policy'."
+          ],
+          [
+            "Definition",
+            "Assumed, because the name seems obvious.",
+            "One sentence, one clear example and one near miss."
+          ],
+          [
+            "Overlapping cases",
+            "Tagged with everything that applies.",
+            "Filed once, at the earliest fault; echoes go in the notes."
+          ],
+          [
+            "Leftovers",
+            "Squeezed into the closest box.",
+            "Kept as unsorted and reread as the pile grows."
+          ],
+          [
+            "Role of a language model",
+            "Produces the final taxonomy in one pass.",
+            "Suggests groupings, which a person checks against traces."
+          ]
+        ]
+      }
+    },
+    {
+      "kicker": "III. FAILURE AUTOPSY",
+      "heading": "The Lift Engineers and the Nineteen Hallucinations",
+      "paragraphs": [
+        "This case is a composite and its figures are illustrative. A company that maintains lifts gives its field engineers a retrieval assistant. Standing in a machine room, an engineer types a fault code or a symptom, and the assistant searches thousands of pages of manuals and service bulletins, then replies with a procedure. A senior technician and an AI engineer read 150 traces and write careful notes on the 48 that failed.",
+        "The notes are good. What happens next is not. Pressed for time, the AI engineer pastes them into a language model and asks for categories. Four come back: hallucination, with 19 cases; incomplete answer, with 14; irrelevant answer, with nine; and other, with six. The chart looks authoritative and the largest bar is plainly the one to attack.",
+        "The team spends two weeks on hallucination. It writes stricter instructions to rely only on retrieved text and adds a check that compares each sentence with the source passages. Then it reads 150 new traces and finds 45 failures. The difference from 48 is well within the noise. **A fortnight's work has been aimed at a word.**",
+        "The senior technician asks to see the original 19 notes, and reads a few of them aloud. 'Gives the brake-release procedure for the older controller; engineer had named the newer one.' 'Engineer never said which controller. Assistant picked one and did not mention it.' 'Torque value matches the 2019 bulletin, replaced in 2023.' In each case the assistant had copied its answer faithfully from a genuine page. It was the wrong page. A check for unsupported sentences would approve every one of them, and did.",
+        "So the two spread all 48 notes across a table and start again, asking of each what would have prevented it. Eleven failures involve an engineer who **named the equipment and had it ignored by the search**. Seven involve an engineer who did not name it, and an assistant that **guessed when it should have asked**. Nine rest on a **bulletin that had been superseded**. Eight are **procedures cut short**, because a numbered list had been divided between chunks and only the first part was retrieved. Four contain steps that appear in no source at all. Nine resist grouping and are left unsorted.",
+        "The old headline category dissolves on inspection. Of its 19 cases, eight belong to the ignored equipment name, five to the unasked question and three to superseded bulletins. Only three were invented. The fortnight's work had been capable of helping with three failures out of 48.",
+        "The first two groups provoked an argument worth recording. Both end with a procedure for the wrong machine, and to the engineer in the machine room they are identical. The AI engineer wanted one category, 'wrong equipment'. The technician's objection was practical: the first needs a search filter that respects the model name, while the second needs the assistant to put a question. **One symptom, two repairs, therefore two modes.** The definition of each now carries the other as its near miss.",
+        "Before trusting the new scheme they test it. Each independently sorts the same 30 notes using only the written definitions. With the old categories they had matched on 17. With the new ones they match on 26, and the four disagreements expose a vague phrase in the definition of a cut-short procedure, which they rewrite. The search filter ships within days. When they next read 150 traces, failures of that first kind have fallen from 11 to two, while the other groups have barely moved. That is what a good taxonomy looks like in use: a specific repair shifts a specific number."
+      ]
+    },
+    {
+      "kicker": "IV. THE ARCHITECT'S PLAYBOOK",
+      "heading": "Six Rules for a Taxonomy That Earns Its Keep",
+      "bullets": [
+        "**Name the behaviour:** 'Guesses the model when none is given' tells a newcomer what to look for. 'Context error' sends them to a meeting. If the name could describe any AI product, it is too general for yours.",
+        "**Write the near miss:** A definition is tested at its border. For each mode, record one case that almost qualifies and say where it goes instead. This settles more disputes than any amount of extra description.",
+        "**Treat causes as hypotheses:** A trace shows which step erred, and often only hints at why. Group by the likely repair, then let the repair prove you right. If you fix the supposed cause and the count stays put, revise the category.",
+        "**Let a model draft, never decide:** Language models are quick at proposing clusters and good at spotting similar wording. Similar wording is exactly the trap. Open several traces in every proposed group before you accept it.",
+        "**Keep severity on a separate axis:** 'Critical' is a property of a failure, and it cuts across every mode. Mixing it into the categories puts unlike faults together because they alarmed someone equally.",
+        "**Version the scheme:** Categories will split and merge as you learn. Date each revision and relabel the old failures under the new definitions, or the trend line will record your change of mind as a change in quality."
+      ]
+    },
+    {
+      "kicker": "V. APPLY IT TO YOUR WORK TODAY",
+      "heading": "Clear the Table and Sort",
+      "bullets": [
+        "Take the notes from your first 20 or more traces and sort the failures by hand, without names, into groups that **one change might fix**. Name the groups last. How do they differ from the categories on your current dashboard?",
+        "Find your largest existing category and reread five of its members. Would a single repair help all five? If not, how many failure modes have been **sharing that label**?",
+        "For a document-extraction pipeline, take every failure marked 'wrong value'. Which were misread from the page, which were read correctly from the wrong place, and which arose because the schema never said **which of two valid figures** it wanted?",
+        "For a tool-calling agent, separate the cases where it chose the wrong tool from those where it chose the right one and supplied bad arguments. Who would own the repair in each case?",
+        "Give a colleague your written definitions and ten unsorted notes, then leave the room. Where they disagree with you, is the trouble in the note, in the definition, or in **something you know and never wrote down**?"
+      ]
+    }
+  ],
+  "margin_check": [
+    "Why can two failures that look identical to the user belong in different categories?",
+    "What would you expect to see after a fix if your category really described a single underlying fault?",
+    "Which label does your team use most often, and what work could you assign on the strength of it alone?"
+  ],
+  "eval_metadata": {
+    "writer_model": "claude-opus-5-6",
+    "judge_model": "claude-opus-5-6 (self-gate)",
+    "judge_passed": true,
+    "word_count": 1820
+  }
+}
