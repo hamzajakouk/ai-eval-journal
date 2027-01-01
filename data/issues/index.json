@@ -1,6 +1,7 @@
 {
   "available_days": [
-    1
+    1,
+    2
   ],
-  "latest_day": 1
+  "latest_day": 2
 }
