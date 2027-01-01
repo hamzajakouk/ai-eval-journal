@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Eval Journal" />
+  <meta name="apple-mobile-web-app-title" content="المجلة الصباحية" />
   <meta name="theme-color" content="#1E1B18" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
-  <title>The AI Eval Morning Journal</title>
+  <title>المجلة الصباحية | من هدي القرآن والسنة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #F7F3E9;
       --paper: #FCF9F2;
       --ink: #1C1917;
       --muted: #645B51;
-      --accent: #8C2F1B;
+      --accent: #1F5B4A;
       --rule: #D6CCB8;
       --card: #F1EADC;
-      --font-size: 19px;
+      --font-size: 20px;
     }
     [data-theme="sepia"] {
       --bg: #EFE4CE;
       --paper: #F5ECD8;
       --ink: #2C2218;
       --muted: #6E5B45;
-      --accent: #7D2D19;
+      --accent: #1B4D3E;
       --rule: #CEBE9F;
       --card: #E7D9BC;
     }
@@ -39,23 +39,25 @@
       --paper: #1D1A17;
       --ink: #EAE3D5;
       --muted: #A4998A;
-      --accent: #D97757;
+      --accent: #52B788;
       --rule: #352F29;
       --card: #26221E;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      direction: rtl;
+      text-align: right;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Newsreader', Georgia, serif;
+      font-family: 'Amiri', 'Noto Naskh Arabic', Georgia, serif;
       font-size: var(--font-size);
-      line-height: 1.72;
+      line-height: 1.9;
       -webkit-font-smoothing: antialiased;
       padding-bottom: 80px;
     }
     .progress-bar {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      position: fixed; top: 0; right: 0; height: 3px; width: 0%;
       background: var(--accent); z-index: 100; transition: width 0.1s linear;
     }
     .topbar {
@@ -63,13 +65,13 @@
       background: var(--paper); border-bottom: 1px solid var(--rule);
       padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 10px;
       align-items: center; justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 13px;
     }
     .topbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     button {
       background: var(--card); color: var(--ink); border: 1px solid var(--rule);
-      padding: 6px 11px; border-radius: 6px; cursor: pointer;
-      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer;
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12.5px; font-weight: 500;
     }
     button:hover { border-color: var(--accent); }
     button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -81,83 +83,98 @@
     @media (max-width: 680px) { .sheet { margin: 0; border: none; padding: 24px 18px 44px; } }
     .masthead {
       text-align: center; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink);
-      padding: 14px 0 12px; margin-bottom: 24px;
+      padding: 16px 0 14px; margin-bottom: 26px;
     }
     .masthead-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(26px, 4.5vw, 40px); font-weight: 900;
-      letter-spacing: 0.04em; text-transform: uppercase; margin: 0;
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(26px, 4.5vw, 38px); font-weight: 700;
+      margin: 0; line-height: 1.3;
+    }
+    .masthead-sub {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 13px; color: var(--accent); margin-top: 2px; font-weight: 600;
     }
     .masthead-meta {
-      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule);
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      color: var(--muted); text-transform: uppercase;
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px;
+      color: var(--muted);
     }
     .headline {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(28px, 4.2vw, 38px); line-height: 1.18;
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(28px, 4.4vw, 38px); line-height: 1.35;
       margin: 0 0 12px; font-weight: 700;
     }
-    .deck { font-style: italic; color: var(--muted); font-size: 1.08em; margin: 0 0 28px; }
+    .deck {
+      color: var(--muted); font-size: 1.06em; margin: 0 0 28px;
+      padding-inline-start: 14px; border-inline-start: 3px solid var(--accent);
+      line-height: 1.75;
+    }
     .kicker {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      letter-spacing: 0.12em; color: var(--accent); font-weight: 600;
-      text-transform: uppercase; margin: 34px 0 4px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12.5px;
+      color: var(--accent); font-weight: 700;
+      margin: 34px 0 6px;
     }
     h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.38em; line-height: 1.25; margin: 0 0 14px;
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.42em; line-height: 1.38; margin: 0 0 14px; font-weight: 700;
     }
     p { margin: 0 0 16px; }
-    ul { padding-left: 22px; margin: 0 0 18px; }
+    ul { padding-inline-start: 22px; margin: 0 0 18px; }
     li { margin-bottom: 10px; }
     table {
-      width: 100%; border-collapse: collapse; margin: 18px 0 22px;
-      font-size: 0.88em; line-height: 1.48;
+      width: 100%; border-collapse: collapse; margin: 20px 0 24px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 0.78em; line-height: 1.65;
     }
-    th, td { border: 1px solid var(--rule); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th, td {
+      border: 1px solid var(--rule); padding: 11px 12px;
+      text-align: right; vertical-align: top;
+    }
     th {
-      background: var(--card); font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--card); font-weight: 700; font-size: 0.92em; color: var(--ink);
     }
     .margin-box {
-      margin-top: 36px; padding: 22px 24px; background: var(--card);
-      border-left: 4px solid var(--accent); border-radius: 4px;
+      margin-top: 38px; padding: 22px 24px; background: var(--card);
+      border-inline-start: 4px solid var(--accent); border-radius: 4px;
     }
     .margin-box h3 {
-      margin: 0 0 14px; font-family: 'JetBrains Mono', monospace;
-      font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+      margin: 0 0 14px; font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 14px; font-weight: 700; color: var(--accent);
     }
     .margin-q { margin-bottom: 16px; }
-    .margin-q label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.94em; }
+    .margin-q label {
+      display: block; font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 600; margin-bottom: 6px; font-size: 0.8em; line-height: 1.6;
+    }
     textarea {
-      width: 100%; min-height: 68px; padding: 10px; border: 1px solid var(--rule);
+      width: 100%; min-height: 74px; padding: 10px 12px; border: 1px solid var(--rule);
       border-radius: 6px; background: var(--paper); color: var(--ink);
-      font-family: 'Newsreader', Georgia, serif; font-size: 0.92em; resize: vertical;
+      font-family: 'Amiri', serif; font-size: 0.94em; resize: vertical;
+      direction: rtl; text-align: right; line-height: 1.7;
     }
     .eval-footer {
       margin-top: 28px; padding-top: 14px; border-top: 1px dashed var(--rule);
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; color: var(--muted);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
     .drawer {
       position: fixed; inset: 0; background: rgba(0,0,0,0.45);
-      display: none; justify-content: flex-end; z-index: 200;
+      display: none; justify-content: flex-start; z-index: 200;
     }
     .drawer.open { display: flex; }
     .drawer-panel {
       width: min(440px, 92vw); height: 100%; background: var(--paper);
-      padding: 20px; overflow-y: auto; border-left: 1px solid var(--rule);
+      padding: 20px; overflow-y: auto; border-inline-end: 1px solid var(--rule);
     }
     .day-item {
-      padding: 10px 12px; border-bottom: 1px solid var(--rule);
+      padding: 11px 12px; border-bottom: 1px solid var(--rule);
       cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .day-item:hover { background: var(--card); }
     .badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px;
-      padding: 3px 7px; border-radius: 999px; border: 1px solid var(--rule);
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 11px;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule);
       white-space: nowrap;
     }
     .badge.ready { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -172,30 +189,30 @@
 
   <div class="topbar">
     <div class="topbar-group">
-      <button id="btnArchive">☰ 60-Day Archive</button>
-      <button id="btnMarkRead">✓ Mark Read</button>
+      <button id="btnArchive">☰ منهج ٦٠ يوماً</button>
+      <button id="btnMarkRead">✓ أتممت القراءة</button>
     </div>
     <div class="topbar-group">
-      <button id="btnTimer">☕ 20:00</button>
-      <button id="btnFontDown">A-</button>
-      <button id="btnFontUp">A+</button>
-      <button data-set-theme="paper" class="active">Paper</button>
-      <button data-set-theme="sepia">Sepia</button>
-      <button data-set-theme="espresso">Espresso</button>
+      <button id="btnTimer">☕ 15:00</button>
+      <button id="btnFontDown">أ-</button>
+      <button id="btnFontUp">أ+</button>
+      <button data-set-theme="paper" class="active">ورقي</button>
+      <button data-set-theme="sepia">دافئ</button>
+      <button data-set-theme="espresso">ليلي</button>
     </div>
   </div>
 
   <main class="sheet" id="articleContainer">
-    <div class="empty-state">Loading today's morning edition...</div>
+    <div class="empty-state">جارٍ تحميل عدد اليوم...</div>
   </main>
 
   <div class="drawer" id="archiveDrawer">
     <div class="drawer-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <strong style="font-family:'Playfair Display',serif;font-size:20px;">60-Day Curriculum</strong>
-        <button id="btnCloseArchive">✕ Close</button>
+        <strong style="font-family:'Amiri',serif;font-size:22px;">رحلة ٦٠ يوماً في هدي القرآن والسنة</strong>
+        <button id="btnCloseArchive">✕ إغلاق</button>
       </div>
-      <div id="archiveStats" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:12px;"></div>
+      <div id="archiveStats" style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;color:var(--muted);margin-bottom:12px;"></div>
       <div id="archiveList"></div>
     </div>
   </div>
@@ -208,11 +225,11 @@
     let curriculum = [];
     let availableDays = new Set([1]);
     let currentDay = 1;
-    let fontSize = parseInt(localStorage.getItem('eval_font') || '19', 10);
-    let readDays = new Set(JSON.parse(localStorage.getItem('eval_read_days') || '[]'));
+    let fontSize = parseInt(localStorage.getItem('qs_font') || '20', 10);
+    let readDays = new Set(JSON.parse(localStorage.getItem('qs_read_days') || '[]'));
 
-    // Timer (20 min coffee cap)
-    let timerSeconds = 20 * 60;
+    // Timer (15 min morning reflection cap)
+    let timerSeconds = 15 * 60;
     let timerInterval = null;
     const btnTimer = document.getElementById('btnTimer');
 
@@ -225,7 +242,7 @@
       if (timerInterval) {
         clearInterval(timerInterval); timerInterval = null;
       } else {
-        if (timerSeconds <= 0) timerSeconds = 20 * 60;
+        if (timerSeconds <= 0) timerSeconds = 15 * 60;
         timerInterval = setInterval(() => {
           timerSeconds = Math.max(0, timerSeconds - 1);
           renderTimer();
@@ -238,19 +255,19 @@
     // Theme & font
     function setTheme(t) {
       document.documentElement.setAttribute('data-theme', t === 'paper' ? '' : t);
-      localStorage.setItem('eval_theme', t);
+      localStorage.setItem('qs_theme', t);
       document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b.dataset.setTheme === t));
     }
     document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => setTheme(b.dataset.setTheme));
-    setTheme(localStorage.getItem('eval_theme') || 'paper');
+    setTheme(localStorage.getItem('qs_theme') || 'paper');
 
     function applyFont() {
       document.documentElement.style.setProperty('--font-size', fontSize + 'px');
-      localStorage.setItem('eval_font', String(fontSize));
+      localStorage.setItem('qs_font', String(fontSize));
     }
     applyFont();
-    document.getElementById('btnFontUp').onclick = () => { fontSize = Math.min(26, fontSize + 1); applyFont(); };
-    document.getElementById('btnFontDown').onclick = () => { fontSize = Math.max(14, fontSize - 1); applyFont(); };
+    document.getElementById('btnFontUp').onclick = () => { fontSize = Math.min(28, fontSize + 1); applyFont(); };
+    document.getElementById('btnFontDown').onclick = () => { fontSize = Math.max(15, fontSize - 1); applyFont(); };
 
     // Scroll progress
     window.addEventListener('scroll', () => {
@@ -260,20 +277,22 @@
     });
 
     function fmtBold(text) {
-      return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>');
+      return String(text || '')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>');
     }
 
     function updateReadButton() {
       const btn = document.getElementById('btnMarkRead');
       const isRead = readDays.has(currentDay);
       btn.classList.toggle('active', isRead);
-      btn.textContent = isRead ? '✓ Completed' : '✓ Mark Read';
+      btn.textContent = isRead ? '✓ مقروء' : '✓ أتممت القراءة';
     }
 
     document.getElementById('btnMarkRead').onclick = () => {
       if (readDays.has(currentDay)) readDays.delete(currentDay);
       else readDays.add(currentDay);
-      localStorage.setItem('eval_read_days', JSON.stringify([...readDays]));
+      localStorage.setItem('qs_read_days', JSON.stringify([...readDays]));
       updateReadButton();
       renderArchive();
     };
@@ -290,15 +309,17 @@
         renderIssue(issue);
       } catch {
         const item = curriculum.find(c => c.day === day);
+        const itemTitle = item ? (item.topic || item.title) : 'عدد قادم';
         container.innerHTML = `
           <div class="masthead">
-            <h1 class="masthead-name">The AI Eval Morning Journal</h1>
-            <div class="masthead-meta"><span>Issue #${pad} of 60</span><span>${item ? item.date : ''}</span><span>Scheduled</span></div>
+            <h1 class="masthead-name">المجلة الصباحية</h1>
+            <div class="masthead-sub">من هدي القرآن والسنة</div>
+            <div class="masthead-meta"><span>العدد #${pad} من 60</span><span>${item ? item.date : ''}</span><span>مجدوَل</span></div>
           </div>
           <div class="empty-state">
-            <h2>${item ? item.title : 'Upcoming Edition'}</h2>
+            <h2>${itemTitle}</h2>
             <p>${item ? item.brief : ''}</p>
-            <p style="font-family:'JetBrains Mono',monospace;font-size:12px;">This edition hasn't been printed yet. Your GitHub Action will publish it automatically at 6:00 AM EST (or trigger it manually via Actions → Run workflow).</p>
+            <p style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;">لم يُنشر هذا العدد بعد. سيُصدر تلقائياً عبر GitHub Actions الساعة 6:00 صباحاً بتوقيت شرق أمريكا (أو يدوياً من تبويب Actions).</p>
           </div>`;
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -322,42 +343,43 @@
         }
       }
 
-      const savedNotes = JSON.parse(localStorage.getItem(`eval_notes_day_${issue.day}`) || '{}');
+      const savedNotes = JSON.parse(localStorage.getItem(`qs_notes_day_${issue.day}`) || '{}');
       const marginHtml = (issue.margin_check || []).map((q, idx) => `
         <div class="margin-q">
           <label for="mq_${idx}">${idx + 1}. ${q}</label>
-          <textarea id="mq_${idx}" data-qidx="${idx}" placeholder="Jot your café margin note here...">${savedNotes[idx] || ''}</textarea>
+          <textarea id="mq_${idx}" data-qidx="${idx}" placeholder="دوّن خاطرتك أو خطوتك اليوم هنا...">${savedNotes[idx] || ''}</textarea>
         </div>
       `).join('');
 
       const meta = issue.eval_metadata || {};
       document.getElementById('articleContainer').innerHTML = `
         <header class="masthead">
-          <h1 class="masthead-name">The AI Eval Morning Journal</h1>
+          <h1 class="masthead-name">المجلة الصباحية</h1>
+          <div class="masthead-sub">من هدي القرآن والسنة</div>
           <div class="masthead-meta">
-            <span>Issue #${pad} / 60 · Week ${issue.week}</span>
+            <span>العدد #${pad} / 60 · الأسبوع ${issue.week}</span>
             <span>${issue.date}</span>
-            <span>${issue.read_time_minutes || 16} Min Read · ${issue.phase}</span>
+            <span>${issue.read_time_minutes || 12} دقائق قراءة · ${issue.phase}</span>
           </div>
         </header>
         <h1 class="headline">${issue.headline}</h1>
         <p class="deck">${issue.deck}</p>
         ${sectionsHtml}
         <section class="margin-box">
-          <h3>☕ Coffee Margin Check (Auto-Saved on Device)</h3>
+          <h3>☕ وقفة تأمل صباحية (تُحفظ تلقائياً على جهازك)</h3>
           ${marginHtml}
         </section>
         <footer class="eval-footer">
-          <span>Source: ${issue.source || ''}</span>
-          <span>Writer: ${meta.writer_model || 'claude-opus-5-6'} · Judge: ${meta.judge_passed ? 'PASS' : 'REVIEW'} · ${meta.word_count || ''} words</span>
+          <span>المرجع: ${issue.source || ''}</span>
+          <span>الكاتب: ${meta.writer_model || 'claude-opus-5-6'} · التحقق: ${meta.judge_passed ? 'معتمد' : 'مراجعة'} · ${meta.word_count || ''} كلمة</span>
         </footer>
       `;
 
       document.querySelectorAll('.margin-box textarea').forEach(ta => {
         ta.addEventListener('input', () => {
-          const notes = JSON.parse(localStorage.getItem(`eval_notes_day_${issue.day}`) || '{}');
+          const notes = JSON.parse(localStorage.getItem(`qs_notes_day_${issue.day}`) || '{}');
           notes[ta.dataset.qidx] = ta.value;
-          localStorage.setItem(`eval_notes_day_${issue.day}`, JSON.stringify(notes));
+          localStorage.setItem(`qs_notes_day_${issue.day}`, JSON.stringify(notes));
         });
       });
     }
@@ -365,16 +387,17 @@
     function renderArchive() {
       const list = document.getElementById('archiveList');
       document.getElementById('archiveStats').textContent =
-        `Published: ${availableDays.size}/60  ·  Completed: ${readDays.size}/60`;
+        `المنشور: ${availableDays.size}/60  ·  المقروء: ${readDays.size}/60`;
       list.innerHTML = curriculum.map(item => {
         const isRead = readDays.has(item.day);
         const isReady = availableDays.has(item.day);
-        const badge = isRead ? '<span class="badge read">READ</span>'
-          : (isReady ? '<span class="badge ready">READY</span>' : '<span class="badge">UPCOMING</span>');
+        const badge = isRead ? '<span class="badge read">مقروء</span>'
+          : (isReady ? '<span class="badge ready">متاح</span>' : '<span class="badge">قادم</span>');
+        const label = item.topic || item.title || '';
         return `<div class="day-item" data-day="${item.day}">
           <div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">DAY ${String(item.day).padStart(2,'0')} · W${item.week} · ${item.date}</div>
-            <div style="font-size:15px;font-weight:600;">${item.title}</div>
+            <div style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:11px;color:var(--muted);">اليوم ${String(item.day).padStart(2,'0')} · الأسبوع ${item.week} · ${item.date}</div>
+            <div style="font-size:17px;font-weight:700;line-height:1.4;">${label}</div>
           </div>
           ${badge}
         </div>`;

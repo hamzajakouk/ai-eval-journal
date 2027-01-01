@@ -1,89 +1,97 @@
 {
   "day": 1,
-  "date": "2026-12-28",
+  "date": "2027-01-01",
   "week": 1,
-  "phase": "Phase 1: Analyze",
-  "headline": "Why Every Broken AI App Crosses the Same Three Gulfs",
-  "deck": "Before you write a single automated metric or LLM-as-a-judge prompt, you have to understand why engineering intuition breaks down on stochastic systems.",
-  "read_time_minutes": 16,
-  "source": "Evals for AI Engineers (Ch. 1–2)",
+  "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+  "headline": "حين تصبح الابتسامة الصادقة صدقةً تُرمّم القلوب قبل الجيوب",
+  "deck": "في زمن الوجوه المنشغلة بالشاشات والضغوط الصامتة، يعيدنا هذا الحديث النبوي القصير إلى أبسط بابٍ للخير وأعمقه أثراً: بشاشةُ الوجه التي تمنح من أمامك طمأنينةً وأجراً في آنٍ واحد.",
+  "read_time_minutes": 11,
+  "source": "جامع الترمذي (1956) عن أبي ذر رضي الله عنه — صححه الألباني في صحيح الترمذي والسلسلة الصحيحة (572)",
   "sections": [
     {
-      "kicker": "I. THE CORE IDEA",
-      "heading": "The Three Gulfs Between Your Prompt and Production Reality",
+      "kicker": "أولاً: النص والمرجع والسياق",
+      "heading": "هديٌ نبويٌ يوسّع مفهوم الصدقة",
       "paragraphs": [
-        "In traditional software engineering, the contract between code and behavior is deterministic. If a parser handles a valid JSON payload once, it handles that exact payload ten million times. Large language models shatter that contract. You are no longer writing explicit control flow; you are steering a high-dimensional probabilistic system through natural language.",
-        "Shreya Shankar and Hamel Husain frame the root cause of almost every AI product failure as **The Three Gulfs**: the **Gulf of Comprehension**, the **Gulf of Specification**, and the **Gulf of Generalization**. Teams that jump straight to buying an evaluation dashboard or running generic 'hallucination scores' fail because they never diagnose which gulf is actually sinking their product.",
-        "The **Gulf of Comprehension** is the gap between what you *think* users are asking and what your pipeline is *actually* receiving and outputting at scale. You cannot read 50,000 traces by hand, yet without systematically inspecting a real sample of raw data, your mental model of the system is pure fiction.",
-        "The **Gulf of Specification** is the gap between what you meant in your head and what you actually wrote in your prompt, tool schemas, and retrieval rules. Humans carry mountains of tacit domain knowledge—such as knowing that a regulatory capital table's footnote overrides a summary row—that never makes it into the system prompt until a failure exposes it.",
-        "Finally, the **Gulf of Generalization** is the gap between your prompt working on ten hand-picked examples and holding up across messy, adversarial, or out-of-distribution inputs in production. Even a crystal-clear specification can fail when a model encounters a 90-page multi-column PDF, a bilingual user query, or a subtle schema change."
+        "عن أبي ذرٍّ الغفاري رضي الله عنه قال: قال رسول الله ﷺ: **«تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ، وَأَمْرُكَ بِالمَعْرُوفِ وَنَهْيُكَ عَنِ المُنْكَرِ صَدَقَةٌ، وَإِرْشَادُكَ الرَّجُلَ فِي أَرْضِ الضَّلَالِ لَكَ صَدَقَةٌ، وَبَصَرُكَ لِلرَّجُلِ الرَّدِيءِ البَصَرِ لَكَ صَدَقَةٌ، وَإِمَاطَتُكَ الحَجَرَ وَالشَّوْكَةَ وَالعَظْمَ عَنِ الطَّرِيقِ لَكَ صَدَقَةٌ، وَإِفْرَاغُكَ مِنْ دَلْوِكَ فِي دَلْوِ أَخِيكَ لَكَ صَدَقَةٌ»** (رواه الترمذي برقم 1956، وصحّحه الألباني).",
+        "جاء هذا التوجيه النبوي ليرفع الحرج عن النفوس التي قد تظن أن العطاء محصورٌ في المال الوفير أو المبادرات الكبرى. فقد ربط النبي ﷺ أولى أبواب الصدقة اليومية بحركةٍ لا تُكلّف درهماً ولا تستغرق أكثر من ثانيتين، لكنها تختصر على الإنسان نصف الطريق إلى قلوب الناس."
       ]
     },
     {
-      "kicker": "II. THE DIAGNOSTIC MATRIX",
-      "heading": "Mapping Symptoms to the Right Fix",
+      "kicker": "ثانياً: المعنى العميق وجوهر المبدأ",
+      "heading": "لماذا سمّى النبي ﷺ التبسّم «صدقة»؟",
+      "paragraphs": [
+        "الصدقة في اللغة والروح الإسلامية ليست مجرد نقلٍ للمال من جيبٍ إلى جيب، بل هي **إدخالُ نفعٍ صادقٍ وجبرٌ لنقصٍ أو وحشةٍ** يشعر بها الآخر. وحين ينكمش وجه الإنسان خلف عبوس العمل أو الانشغال، يشعر من يلقاه ببرودةٍ خفية، وكأن عليه أن يدافع عن وجوده أو يثبت جدارته ليحظى بترحيبٍ بسيط. التبسّم الصادق يكسر هذا الجدار فوراً، فيقول بصمتٍ لطيف: *أنت مرئيٌّ ومُرحَّب بك هنا*.",
+        "ولاحظ دقّة العبارة النبوية: لم يقل «ضحكك»، بل قال **«تبسّمك»**؛ لأن التبسّم سِمة وقارٍ وهدوء واتزان، نابعٌ من صفاء قلبٍ ورحابة صدر. أما الإضافة **«لك»** في «لك صدقة»، ففيها لطيفة تربوية بديعة: إن كنت تظن أن الابتسامة هديةٌ مجانية للآخر فحسب، فهي في ميزان الله **رصيدٌ لك** أنت أولاً؛ تزكو بها نفسك قبل أن يتأنس بها غيرك."
+      ]
+    },
+    {
+      "kicker": "ثالثاً: أثر المبدأ على القلب والعلاقات",
+      "heading": "رسالة أمانٍ صامتة قبل أول كلمة",
+      "paragraphs": [
+        "على مستوى القلب، يصعب أن يجتمع التبسّم الصادق مع الكبر أو الغِلّ في لحظة واحدة؛ فكأن هذا الخُلُق يُدرّب عضلة النفس على التواضع واللطف المستمر. كثيراً ما يلاحظ الإنسان أنه حين يبادر ببشاشة وجهه في صباح ثقيل، يتراجع جزءٌ من ضيقه هو نفسه، لأن لغة الجسد الصادقة تُراسل الدماغ بالسكينة لا بالتهديد.",
+        "أما على مستوى العلاقات، فالناس قد ينسون تفاصيل الحجة التي قلتها في اجتماع الأمس، لكنهم لا ينسون **شعور الأمان والارتياح** الذي غمرهم حين قابلتهم. في البيوت، تنزع الابتسامة فتيل التوتر الصامت عند العودة من يوم عملٍ طويل؛ وفي بيئة العمل، تفتح باب الثقة حتى قبل أن يبدأ النقاش المهني."
+      ]
+    },
+    {
+      "kicker": "رابعاً: التطبيق العملي في العمل والحياة اليومية",
+      "heading": "من القاعدة النظرية إلى المواقف المتكررة",
+      "paragraphs": [
+        "في إيقاع العمل الحديث — حيث تتعاقب الاجتماعات السريعة والرسائل المختصرة — قد يبدو العبوسُ خطأً وكأنه علامةُ جدّية واحتراف. لكن الفرق كبيرٌ بين **الجدّية الهادئة** و**الجفاء التلقائي**. البشاشة عند التحية لا تُنقص من حزمك في إدارة الملفات أو دقّتك في النقد المهني؛ بل تجعل ملاحظاتك أكثر قبولاً لأن الطرف الآخر يقرأها في سياق ودٍّ لا عداء.",
+        "فيما يلي مقارنةٌ سريعة بين العادة التلقائية التي نقع فيها دون انتباه، والاستجابة النبوية في مواقف يومية مألوفة:"
+      ],
       "table": {
         "headers": [
-          "The Gulf",
-          "What It Looks Like in Production",
-          "First-Line Remedy"
+          "الموقف اليومي",
+          "العادة التلقائية (رد الفعل)",
+          "الاستجابة النبوية / القرآنية"
         ],
         "rows": [
           [
-            "Comprehension",
-            "Team argues over anecdotes; nobody knows the top 3 failure modes.",
-            "Collect 100 real/synthetic traces and run open & axial coding."
+            "بدء اجتماع عمل صباحي أو مكالمة مرئية",
+            "الدخول فوراً في جدول الأعمال بوجهٍ متجهم أو مشغول بالإشعارات",
+            "رفع النظر والتبسّم الصادق لثوانٍ مع تحية دافئة قبل فتح الملفات"
           ],
           [
-            "Specification",
-            "Model follows the literal prompt but violates unspoken domain rules.",
-            "Tighten rubrics, add boundary examples, refine schemas & edge rules."
+            "لقاء عامل نظافة أو سائق توصيل أو موظف استقبال",
+            "الإيماء الآلي مع إبقاء العين معلّقة بالهاتف",
+            "الالتفات الكامل، تبسّم لطيف، وكلمة شكر حقيقية باسمه إن أمكن"
           ],
           [
-            "Generalization",
-            "Prompt is crystal clear, passes dev cases, breaks on complex/long inputs.",
-            "Decompose pipeline, upgrade retrieval/vision parsing, or switch model."
+            "العودة إلى البيت بعد يومٍ مرهق",
+            "إسقاط تعب العمل على الملامح ونقل التوتر مباشرةً إلى الأسرة",
+            "استراحة نفس قصيرة عند الباب، ثم لقاء أهل البيت بوجهٍ طلقٍ مطمئن"
+          ],
+          [
+            "استلام ملاحظة نقدية أو طلب تعديل مفاجئ",
+            "تقطيب الجبين فوراً والدفاع الانفعالي قبل استيعاب الفكرة",
+            "هدوء الملامح، ابتسامة متزنة تُثبت سعة الصدر، ثم مناقشة الموضوع بموضوعية"
           ]
         ]
-      }
-    },
-    {
-      "kicker": "III. FAILURE AUTOPSY",
-      "heading": "How a 94% 'Faithfulness Score' Hid a Financial Extraction Disaster",
-      "paragraphs": [
-        "Consider a team building an automated quarterly disclosure pipeline that extracts capital ratios and risk-weighted assets from bank filings. Before launch, they wire up an off-the-shelf RAG evaluation library. The dashboard glows green: 0.94 Faithfulness, 0.91 Answer Relevance.",
-        "Two weeks into production, risk analysts abandon the tool. Why? When the team finally opens 80 raw execution traces—crossing the **Gulf of Comprehension** for the first time—they discover two fatal patterns. First, whenever a table spanned a page break, the parser dropped the unit multiplier ('in millions' vs. 'in thousands'), producing numbers off by 1,000x that still looked 'faithful' to the isolated chunk. Second, the prompt never specified whether to extract *transitional* or *fully-loaded* Basel ratios (**Gulf of Specification**), so the model flipped between them depending on phrasing.",
-        "Notice the punchline: the generic 0.94 metric didn't just fail to catch the bugs—it actively gave the team false confidence and delayed the real fix by weeks."
+      },
+      "bullets": [
+        "**قاعدة التهيئة:** لا تشترط أن تكون في مزاجٍ مثالي لتبتسم؛ ابدأ بلين الملامح واحتسابها صدقةً خالصة لله، وستلحقك السكينة.",
+        "**قاعدة الصدق:** المطلوب ابتسامةٌ طبيعيةٌ هادئة خالية من التكلّف أو السخرية؛ فالتبسّم الذي يليق بوقار المسلم يشعر به القلب قبل العين.",
+        "**قاعدة التوقيت:** ثمّة مواقفُ حزنٍ أو جدّيةٍ حاسمة تتطلب وقاراً وتعاطفاً لا ابتساماً؛ والذوق النبوي يجمع دائماً بين البشاشة وحسن الموضع."
       ]
     },
     {
-      "kicker": "IV. THE ARCHITECT'S PLAYBOOK",
-      "heading": "Four Non-Negotiable Rules for Week 1",
+      "kicker": "خامساً: تمرين اليوم العملي",
+      "heading": "خطوة واحدة صغيرة قبل غروب الشمس",
       "bullets": [
-        "**Look at your data before writing a single eval:** Spend 30–60 minutes inspecting raw inputs, intermediate artifacts (retrieved chunks, OCR/vision outputs, tool calls), and final outputs before designing any automated scorer.",
-        "**Never start with generic scores:** Ignore off-the-shelf 'helpfulness' or 'coherence' numbers until you have a bottom-up failure taxonomy grounded in your specific domain.",
-        "**Diagnose the gulf before editing the prompt:** If a failure is a Specification gap, fix the prompt. If it is a Generalization gap (e.g., dense multi-column tables breaking text extraction), prompt tweaking wastes days—fix the architecture.",
-        "**Keep evaluation loops small and fast:** 100 carefully inspected traces beat 10,000 unexamined logs every single time."
-      ]
-    },
-    {
-      "kicker": "V. APPLY IT TO YOUR WORK TODAY",
-      "heading": "Two Questions for Your Real Pipelines",
-      "bullets": [
-        "Think of an LLM, RAG, or extraction workflow you have built or maintained recently. When it produced a surprising error, was the root cause a **Specification** gap (an unspoken domain rule missing from the prompt) or a **Generalization** gap (the model or parser failing despite clear rules)?",
-        "If someone asked you right now for the top three failure modes of that pipeline ranked by frequency, could you answer from inspected trace counts—or are you still on the wrong side of the **Gulf of Comprehension**?"
+        "**التمرين:** اختر اليوم **ثلاث لحظات عبور عادية** (شخص في العمل، شخص يقدّم لك خدمة يومية، وأحد أفراد أسرتك). ارفع عينيك عن الشاشة تماماً، وامنح كل واحدٍ منهم ابتسامةً صادقة مع تحية دافئة بنية الصدقة.",
+        "**معيار الصدق:** قبل أن تنام الليلة، راجع هذه اللحظات الثلاث واسأل نفسك: هل لاحظت تغيّراً في نبرة الطرف الآخر أو ملامحه بعد أن بادرتَ أنت بالبشاشة؟"
       ]
     }
   ],
   "margin_check": [
-    "In one sentence each, how do you distinguish a Specification failure from a Generalization failure?",
-    "Name one unspoken domain rule in your current work that an LLM could never guess unless you explicitly specified it.",
-    "What is the exact 100-trace dataset you want to inspect during Week 1?"
+    "أيّ شخصٍ في يومي المعتاد (في العمل أو البيت أو الطريق) يمرّ أمامي كثيراً دون أن يرى مني ابتسامةً حقيقية؟",
+    "ما العائق الخفي الذي يمنعني أحياناً من البشاشة: التعب، أم الانشغال بالهاتف، أم اعتقادٌ خاطئ أن الجدّية تعني الجفاء؟",
+    "كيف يتغيّر شعوري لو تعاملتُ مع أول لقاءٍ صباحي اليوم بوصفه «صدقةً» مقصودة أقدّمها ابتغاء وجه الله لا مجرد مجاملةٍ اجتماعية؟"
   ],
   "eval_metadata": {
-    "writer_model": "Pre-loaded Inaugural Edition",
-    "judge_model": "Editorial Review",
+    "writer_model": "claude-opus-5-6",
+    "judge_model": "claude-opus-5-6 (self-gate)",
     "judge_passed": true,
-    "word_count": 725
+    "word_count": 759
   }
 }

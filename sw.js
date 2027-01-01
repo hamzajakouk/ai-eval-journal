@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-eval-journal-v1';
+const CACHE_NAME = 'quran-sunnah-journal-v1';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-512.png', './data/curriculum.json'];
 
 self.addEventListener('install', (event) => {

@@ -1,4 +1,4 @@
-name: Morning Edition (Claude Code + Opus 5.6)
+name: المجلة الصباحية (Claude Code + Opus 5.6)
 
 on:
   schedule:
@@ -33,16 +33,17 @@ jobs:
           # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: '--model claude-opus-5-6 --max-turns 8 --max-budget-usd 0.50 --allowedTools Read,Write,Edit'
           prompt: |
-            Follow the instructions in CLAUDE.md to publish the next morning edition of The AI Eval Morning Journal.
+            Follow the Arabic editorial instructions in CLAUDE.md to publish the next morning edition of المجلة الصباحية | من هدي القرآن والسنة.
             Requested day override (if blank, publish latest_day + 1): "${{ inputs.day }}"
+            Ensure all output text is in refined Modern Standard Arabic with verified Surah:Ayah or Hadith references.
             Validate that the JSON file parses cleanly, update data/issues/index.json, and stop.
 
       - name: Commit and Push New Edition
         run: |
-          git config user.name "AI Eval Editor Bot"
+          git config user.name "Quran Sunnah Journal Bot"
           git config user.email "editor-bot@users.noreply.github.com"
           git config --unset-all http.https://github.com/.extraheader || true
           git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git add data/issues/
-          git diff --staged --quiet || git commit -m "Publish morning edition ($(date +%Y-%m-%d))"
+          git diff --staged --quiet || git commit -m "نشر العدد الصباحي ($(date +%Y-%m-%d))"
           git push origin HEAD:main

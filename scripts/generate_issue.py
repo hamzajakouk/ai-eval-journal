@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Daily AI Eval Morning Journal Generator
-- Writer: Claude Opus 5.6 (claude-opus-5-6)
-- Quality Gate (LLM-as-a-Judge): Claude Haiku 5.5 (claude-haiku-5-5)
-- Optional Morning Ping: Telegram Bot or ntfy.sh
+مولّد المجلة الصباحية: من هدي القرآن والسنة
+- الكاتب: Claude Opus 5.6 (claude-opus-5-6)
+- بوابة الجودة (LLM-as-a-Judge): Claude Haiku 5.5 (claude-haiku-5-5)
+- إشعار صباحي اختياري: Telegram Bot أو ntfy.sh
 """
 
 import argparse
@@ -25,48 +25,49 @@ WRITER_MODEL = os.getenv("WRITER_MODEL", "claude-opus-5-6")
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "claude-haiku-5-5")
 MAX_RETRIES = 2
 
-WRITER_SYSTEM = """You are the Editor-in-Chief of "The AI Eval Morning Journal," a crisp 15-20 minute daily conceptual briefing read on a tablet with morning coffee.
+WRITER_SYSTEM = """أنت رئيس تحرير "المجلة الصباحية | من هدي القرآن والسنة"، وهي نشرة فكرية وتربوية يومية هادئة (قراءة صباحية 10-15 دقيقة) تُقرأ على الجهاز اللوحي مع قهوة الصباح.
 
-AUDIENCE: A Data Scientist / AI Engineer mastering AI Evaluation conceptually and architecturally over 60 days.
-STYLE: The Economist meets a senior staff engineering field guide. Sharp, concrete, zero fluff, zero boilerplate code dumps. Focus 100% on mental models, statistical intuition, trade-offs, failure modes, and system design.
-LENGTH: Target 1,500-2,000 words total across all sections.
+الجمهور: مسلم معاصر يعمل ويتعامل مع الناس يومياً، يبحث عن فهم عميق لمبادئ القرآن والسنة وأثرها الحقيقي في القلب والعمل والعلاقات.
+الأسلوب: لغة عربية فصحى معاصرة راقية، هادئة، واضحة، عميقة الدلالة، بعيدة عن الوعظ الإنشائي والحشو.
+الدقة: يُمنع منعاً باتاً اختلاق أي آية أو حديث أو رقم حديث غير مؤكد. التزم بالنص الدقيق والمرجع الموثق فقط.
+الطول المستهدف: 1,200 - 1,800 كلمة عربية موزعة على الأقسام الخمسة.
 
-Return ONLY valid JSON (no markdown fences) matching this exact structure:
+أعد فقط ملف JSON صالحاً (دون علامات ```json) مطابقاً تماماً لهذه البنية:
 {
   "day": <int>,
   "date": "<YYYY-MM-DD>",
   "week": <int>,
   "phase": "<string>",
-  "headline": "<punchy headline, max 12 words>",
-  "deck": "<1-2 sentence editorial subhead>",
-  "read_time_minutes": <int between 14 and 20>,
-  "source": "<source string>",
+  "headline": "<عنوان بليغ لا يتجاوز 12 كلمة>",
+  "deck": "<جملة أو جملتان تلخصان جوهر المبدأ>",
+  "read_time_minutes": <int between 10 and 16>,
+  "source": "<المرجع الموثق من المنهج>",
   "sections": [
-    {"kicker": "I. THE CORE IDEA", "heading": "...", "paragraphs": ["...", "..."]},
-    {"kicker": "II. MENTAL MODEL & TRADE-OFFS", "heading": "...", "paragraphs": ["..."], "table": {"headers": ["...", "...", "..."], "rows": [["...", "...", "..."]]}},
-    {"kicker": "III. FAILURE AUTOPSY", "heading": "...", "paragraphs": ["...", "..."]},
-    {"kicker": "IV. THE ARCHITECT'S PLAYBOOK", "heading": "...", "bullets": ["**Rule:** ...", "..."]},
-    {"kicker": "V. APPLY IT TO YOUR WORK TODAY", "heading": "...", "bullets": ["...", "..."]}
+    {"kicker": "أولاً: النص والمرجع والسياق", "heading": "...", "paragraphs": ["...", "..."]},
+    {"kicker": "ثانياً: المعنى العميق وجوهر المبدأ", "heading": "...", "paragraphs": ["...", "..."]},
+    {"kicker": "ثالثاً: أثر المبدأ على القلب والعلاقات", "heading": "...", "paragraphs": ["...", "..."]},
+    {"kicker": "رابعاً: التطبيق العملي في العمل والحياة اليومية", "heading": "...", "paragraphs": ["..."], "table": {"headers": ["الموقف اليومي", "العادة التلقائية (رد الفعل)", "الاستجابة القرآنية / النبوية"], "rows": [["...", "...", "..."]]}, "bullets": ["**قاعدة عملية:** ...", "..."]},
+    {"kicker": "خامساً: تمرين اليوم العملي", "heading": "...", "bullets": ["**التمرين:** ...", "**معيار الصدق:** ..."]}
   ],
-  "margin_check": ["Question 1", "Question 2", "Question 3"]
+  "margin_check": ["سؤال تأملي 1", "سؤال تأملي 2", "سؤال تأملي 3"]
 }
 """
 
-JUDGE_SYSTEM = """You are a strict binary LLM-as-a-Judge for "The AI Eval Morning Journal."
-Evaluate the draft JSON against these 4 binary criteria:
-1. conceptual_depth: Explains first principles, trade-offs, and mental models deeply without generic fluff or boilerplate code dumps.
-2. realistic_autopsy: Contains a concrete, realistic production failure autopsy (RAG, document extraction, or agents) with specific failure mechanics.
-3. length_ok: Substantive 15-20 min read (at least ~1,200 words, not padded or cut short).
-4. actionable_questions: Contains sharp reflection prompts in sections V and margin_check.
+JUDGE_SYSTEM = """أنت محكّم جودة صارم لـ "المجلة الصباحية | من هدي القرآن والسنة".
+قيّم مسودة JSON وفق 4 معايير ثنائية (true/false):
+1. source_verified: هل النص القرآني أو الحديثي دقيق ومنسوب بوضوح دون أخطاء ظاهرة أو عزو مختلق؟
+2. conceptual_depth: هل يتعمق النص في جوهر المبدأ وأثره النفسي والاجتماعي بعيداً عن الوعظ السطحي؟
+3. practical_application: هل يتضمن سيناريوهات واقعية في العمل والحياة اليومية وجدول مقارنة واضح وتمريناً واحداً محدداً للتطبيق اليوم؟
+4. length_ok: هل العدد متكامل وقريب من 1,000 - 2,000 كلمة عربية غير مبتور؟
 
-Return ONLY valid JSON:
+أعد فقط JSON صالحاً:
 {
+  "source_verified": true/false,
   "conceptual_depth": true/false,
-  "realistic_autopsy": true/false,
+  "practical_application": true/false,
   "length_ok": true/false,
-  "actionable_questions": true/false,
   "overall_pass": true/false,
-  "critique": "One concise sentence explaining what to fix if overall_pass is false, or 'Passed all gates.' if true."
+  "critique": "جملة واحدة موجزة توضح ما يجب تحسينه إذا كان overall_pass=false، أو 'اجتاز جميع المعايير.' إذا كان true."
 }
 """
 
@@ -103,21 +104,22 @@ def load_recent_headlines(latest_day: int, n: int = 3) -> list[str]:
         p = ISSUES_DIR / f"day-{d:02d}.json"
         if p.exists():
             data = json.loads(p.read_text(encoding="utf-8"))
-            headlines.append(f"Day {d}: {data.get('headline', '')}")
+            headlines.append(f"اليوم {d}: {data.get('headline', '')}")
     return headlines
 
 
 def generate_draft(client: Anthropic, entry: dict, recent: list[str], feedback: str | None = None) -> dict:
+    topic_label = entry.get("topic") or entry.get("title", "")
     user_msg = (
-        f"Write Issue #{entry['day']} of 60.\n"
-        f"Date: {entry['date']} | Week {entry['week']} | {entry['phase']}\n"
-        f"Topic: {entry['title']}\n"
-        f"Primary Reference: {entry['source']}\n"
-        f"Brief: {entry['brief']}\n"
-        f"Recent headlines (avoid repeating their examples): {recent or 'None'}\n"
+        f"اكتب العدد #{entry['day']} من 60.\n"
+        f"التاريخ: {entry['date']} | الأسبوع {entry['week']} | {entry['phase']}\n"
+        f"المبدأ/الموضوع: {topic_label}\n"
+        f"المرجع الموثق: {entry['source']}\n"
+        f"الملخص التوجيهي: {entry['brief']}\n"
+        f"عناوين الأعداد الأخيرة (تجنب تكرار أمثلتها): {recent or 'لا يوجد'}\n"
     )
     if feedback:
-        user_msg += f"\nPREVIOUS DRAFT FAILED QUALITY GATE. Fix this specific critique:\n{feedback}\n"
+        user_msg += f"\nالمسودة السابقة لم تجتز بوابة الجودة. عالج هذه الملاحظة تحديداً:\n{feedback}\n"
 
     resp = client.messages.create(
         model=WRITER_MODEL,
@@ -138,7 +140,7 @@ def judge_draft(client: Anthropic, issue: dict) -> dict:
         messages=[
             {
                 "role": "user",
-                "content": f"Word count: {wc}\nDraft JSON:\n{json.dumps(issue, ensure_ascii=False)}",
+                "content": f"عدد الكلمات: {wc}\nمسودة JSON:\n{json.dumps(issue, ensure_ascii=False)}",
             }
         ],
     )
@@ -150,8 +152,8 @@ def judge_draft(client: Anthropic, issue: dict) -> dict:
 
 def send_notification(issue: dict) -> None:
     app_url = os.getenv("JOURNAL_APP_URL", "")
-    title = f"AI Eval Journal - Issue #{issue['day']:02d}"
-    body = f"{issue['headline']} ({issue.get('read_time_minutes', 16)} min read)"
+    title = f"المجلة الصباحية - العدد #{issue['day']:02d}"
+    body = f"{issue['headline']} ({issue.get('read_time_minutes', 12)} دقائق قراءة)"
     if app_url:
         body += f"\n{app_url}"
 
@@ -160,7 +162,7 @@ def send_notification(issue: dict) -> None:
         req = urllib.request.Request(
             f"https://ntfy.sh/{ntfy_topic}",
             data=body.encode("utf-8"),
-            headers={"Title": title, "Priority": "default"},
+            headers={"Title": title.encode("utf-8").decode("latin-1", "ignore") or "Morning Journal", "Priority": "default"},
             method="POST",
         )
         urllib.request.urlopen(req, timeout=10)
@@ -180,7 +182,7 @@ def send_notification(issue: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--day", type=int, default=None, help="Specific day (1-60) to generate")
+    parser.add_argument("--day", type=int, default=None, help="رقم يوم محدد (1-60) لتوليده")
     args = parser.parse_args()
 
     curriculum = json.loads(CURRICULUM_PATH.read_text(encoding="utf-8"))
@@ -188,10 +190,11 @@ def main() -> None:
 
     target_day = args.day or (index["latest_day"] + 1)
     if target_day > len(curriculum):
-        print("All 60 issues have already been published.")
+        print("تم نشر جميع الأعداد الستين بالفعل.")
         return
 
     entry = next(item for item in curriculum if item["day"] == target_day)
+    topic_label = entry.get("topic") or entry.get("title", "")
     recent = load_recent_headlines(index["latest_day"])
 
     client = Anthropic()
@@ -200,13 +203,13 @@ def main() -> None:
     verdict = None
 
     for attempt in range(1, MAX_RETRIES + 2):
-        print(f"[Attempt {attempt}] Generating Day {target_day}: {entry['title']} using {WRITER_MODEL}...")
+        print(f"[Attempt {attempt}] Generating Day {target_day}: {topic_label} using {WRITER_MODEL}...")
         issue = generate_draft(client, entry, recent, feedback)
         verdict = judge_draft(client, issue)
         print(f"[Judge {JUDGE_MODEL}] pass={verdict.get('overall_pass')} words={verdict.get('word_count')} | {verdict.get('critique')}")
         if verdict.get("overall_pass"):
             break
-        feedback = verdict.get("critique", "Improve depth and concrete production failure mechanics.")
+        feedback = verdict.get("critique", "حسّن العمق الدلالي ودقة المرجع والأمثلة العملية اليومية.")
 
     issue["eval_metadata"] = {
         "writer_model": WRITER_MODEL,

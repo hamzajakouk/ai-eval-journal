@@ -1,4 +1,4 @@
-name: Morning Edition (Python SDK + Haiku Judge)
+name: المجلة الصباحية (Python SDK + Haiku Judge)
 
 on:
   # Uncomment the schedule below if you prefer the Python SDK pipeline over Claude Code Action
@@ -46,8 +46,8 @@ jobs:
 
       - name: Commit and Push New Edition
         run: |
-          git config user.name "AI Eval Editor Bot"
+          git config user.name "Quran Sunnah Journal Bot"
           git config user.email "editor-bot@users.noreply.github.com"
           git add data/issues/
-          git diff --staged --quiet || git commit -m "Publish morning edition ($(date +%Y-%m-%d))"
+          git diff --staged --quiet || git commit -m "نشر العدد الصباحي ($(date +%Y-%m-%d))"
           git push
