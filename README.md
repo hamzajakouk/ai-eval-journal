@@ -1,20 +1,21 @@
-# The AI Eval Morning Journal (PWA + Claude Opus 5.6)
+# المجلة الصباحية | من هدي القرآن والسنة (PWA + Claude Opus 5.6)
 
-A self-updating, tablet-first café reading app that publishes a 15–20 minute AI Evaluation briefing every morning at 6:00 AM EST using **Claude Code GitHub Actions** (`claude-opus-5-6`).
+تطبيق قراءة صباحي هادئ باللغة العربية (واجهة **RTL** كاملة، متجاوب مع الأجهزة اللوحية والهواتف) ينشر كل صباح الساعة **6:00 صباحاً بتوقيت شرق أمريكا (11:00 UTC)** عدداً يومياً يتناول مبدأً أو خُلُقاً نبيلاً من **القرآن الكريم والسنة النبوية الصحيحة** مع المعنى العميق وأثره وتطبيقه العملي في العمل والحياة اليومية وتمرينٍ واحد للتطبيق.
 
-## 5-Minute Setup
+> تم أرشفة أعداد ومنهج النسخة السابقة (The AI Eval Morning Journal) بالكامل داخل `archive/ai-eval-journal/`.
 
-1. **Create a GitHub repo** (private or public) and push all files in this folder.
-2. **Add your Anthropic credential** in GitHub → **Settings → Secrets and variables → Actions**:
-   - **API billing (~$2/month):** Add `ANTHROPIC_API_KEY` (starts with `sk-ant-...`).
-   - **OR Claude Pro/Max subscription ($0 extra):** Run `claude setup-token` locally, add `CLAUDE_CODE_OAUTH_TOKEN`, and uncomment the OAuth line in `.github/workflows/morning_edition_claude_code.yml`.
-3. **Deploy as a free Tablet App (Cloudflare Pages):**
-   - Go to Cloudflare Pages → **Connect to Git** → select this repo → Build command: *(leave empty)*, Output directory: `.` → **Deploy**.
-4. **Install on your Tablet:**
-   - **iPad (Safari):** Open your `.pages.dev` URL → Share → **Add to Home Screen**.
-   - **Android Tablet (Chrome):** Open URL → `⋮` menu → **Install App**.
-5. **Test Day 2 immediately:**
-   - Go to GitHub → **Actions** → **Morning Edition (Claude Code + Opus 5.6)** → **Run workflow**.
+## الإعداد السريع (5 دقائق)
 
-## Optional: Python SDK + Haiku 5.5 LLM-as-a-Judge Pipeline
-If you prefer a deterministic Python script (Opus 5.6 writer + Haiku 5.5 binary quality gate + `ntfy.sh` push ping), uncomment the `schedule` trigger in `.github/workflows/morning_edition_python_sdk.yml` and disable `morning_edition_claude_code.yml`.
+1. **إضافة مفتاح Anthropic** من إعدادات GitHub ← **Settings → Secrets and variables → Actions**:
+   - **دفع عبر API (~2$ شهرياً):** أضف `ANTHROPIC_API_KEY`.
+   - **أو عبر اشتراك Claude Pro/Max:** نفّذ `claude setup-token` محلياً وأضف `CLAUDE_CODE_OAUTH_TOKEN` ثم فعّل سطر OAuth داخل `.github/workflows/morning_edition_claude_code.yml`.
+2. **النشر كتطبيق ويب مجاني (Cloudflare Pages):**
+   - اختر **Connect to Git** ← هذا المستودع ← أمر البناء: *(فارغ)* ← مجلد الإخراج: `.` ← **Deploy**.
+3. **التثبيت على الجهاز اللوحي أو الهاتف:**
+   - **iPad / iPhone (Safari):** شارك ← **إضافة إلى الشاشة الرئيسية**.
+   - **Android (Chrome):** القائمة `⋮` ← **تثبيت التطبيق**.
+4. **اختبار إصدار جديد فوراً:**
+   - انتقل إلى GitHub ← **Actions** ← **المجلة الصباحية (Claude Code + Opus 5.6)** ← **Run workflow**.
+
+## المسار البديل (Python SDK + Haiku Judge)
+لتفعيل سكربت `scripts/generate_issue.py` بدلاً من Claude Code Action، فعّل سطر `schedule` في `.github/workflows/morning_edition_python_sdk.yml` وعطّل الملف الآخر. يدعم هذا المسار أيضاً إشعارات `ntfy.sh` و `Telegram`.

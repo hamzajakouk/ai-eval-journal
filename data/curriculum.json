@@ -1,542 +1,602 @@
 [
   {
     "day": 1,
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "week": 1,
-    "phase": "Phase 1: Analyze",
-    "title": "The Three Gulfs of AI Engineering",
-    "source": "Evals for AI Engineers Ch. 1-2",
-    "brief": "Comprehension, Specification, and Generalization gulfs—why intuition fails on LLM apps."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "تبسمك في وجه أخيك لك صدقة",
+    "title": "تبسمك في وجه أخيك لك صدقة",
+    "source": "رواه الترمذي 1956 وصححه الألباني",
+    "brief": "أثر الابتسامة الصادقة وبشاشة الوجه في جبر الخواطر وتليين القلوب وفتح أبواب الود اليومية."
   },
   {
     "day": 2,
-    "date": "2026-12-29",
+    "date": "2027-01-02",
     "week": 1,
-    "phase": "Phase 1: Analyze",
-    "title": "Why Generic Off-the-Shelf Metrics Fail",
-    "source": "Hamel Husain AI Evals FAQ",
-    "brief": "Why fluency/coherence/BLEU scores hide real production bugs and what to measure instead."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "إماطة الأذى عن الطريق صدقة",
+    "title": "إماطة الأذى عن الطريق صدقة",
+    "source": "صحيح مسلم 1009 (متفق عليه المعنى)",
+    "brief": "المبادرة الصامتة إلى رفع كل ما يزعج الناس في المساحات المشتركة دون انتظار شكر أو مقابل."
   },
   {
     "day": 3,
-    "date": "2026-12-30",
+    "date": "2027-01-03",
     "week": 1,
-    "phase": "Phase 1: Analyze",
-    "title": "Designing Input Dimensions & Synthetic Tuples",
-    "source": "Evals for AI Engineers Ch. 2",
-    "brief": "How to systematically map user personas, query intents, and edge cases before collecting data."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "الكلمة الطيبة صدقة",
+    "title": "الكلمة الطيبة صدقة",
+    "source": "صحيح البخاري 2989 وصحيح مسلم 1009",
+    "brief": "قيمة العبارة المشجعة واللفظ اللطيف في رفع المعنويات وإصلاح الأجواء داخل البيت والعمل."
   },
   {
     "day": 4,
-    "date": "2026-12-31",
+    "date": "2027-01-04",
     "week": 1,
-    "phase": "Phase 1: Analyze",
-    "title": "Anatomy of an Execution Trace",
-    "source": "Evals for AI Engineers Ch. 2",
-    "brief": "What to log across prompts, retrieved chunks, tool calls, latency, and intermediate reasoning."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "الدين النصيحة وحسن البذل",
+    "title": "الدين النصيحة وحسن البذل",
+    "source": "صحيح مسلم 55",
+    "brief": "كيف تكون النصيحة إخلاصاً ومودةً وصدقاً في السعي لخير الناس لا تعالياً ولا تتبعاً للعثرات."
   },
   {
     "day": 5,
-    "date": "2027-01-01",
+    "date": "2027-01-05",
     "week": 1,
-    "phase": "Phase 1: Analyze",
-    "title": "Open Coding: Reading 100 Traces Like an Anthropologist",
-    "source": "Evals for AI Engineers Ch. 3",
-    "brief": "The discipline of bottom-up failure discovery without pre-baked rubrics."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "الرفق ما كان في شيء إلا زانه",
+    "title": "الرفق ما كان في شيء إلا زانه",
+    "source": "صحيح مسلم 2594",
+    "brief": "تحويل المعاملات الحادة والمواقف المتوترة إلى مسارات هادئة مثمرة باللين والرفق المدروس."
   },
   {
     "day": 6,
-    "date": "2027-01-02",
+    "date": "2027-01-06",
     "week": 1,
-    "phase": "Phase 1: Analyze",
-    "title": "Axial Coding: Turning Messy Notes into a Failure Taxonomy",
-    "source": "Evals for AI Engineers Ch. 3",
-    "brief": "Clustering open notes into mutually exclusive, actionable failure modes."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "لا تحقرن من المعروف شيئاً",
+    "title": "لا تحقرن من المعروف شيئاً",
+    "source": "صحيح مسلم 2626",
+    "brief": "الانتباه إلى الأفعال الصغيرة المتكررة التي تصنع فرقاً كبيراً في حياة من حولنا."
   },
   {
     "day": 7,
-    "date": "2027-01-03",
+    "date": "2027-01-07",
     "week": 1,
-    "phase": "Phase 1: Analyze",
-    "title": "Pareto Prioritization & Week 1 Synthesis",
-    "source": "Evals for AI Engineers Ch. 3",
-    "brief": "Deciding which failure modes to fix via prompt/architecture vs. which need automated evals."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "المسلم من سلم المسلمون من لسانه ويده",
+    "title": "المسلم من سلم المسلمون من لسانه ويده",
+    "source": "صحيح البخاري 10 وصحيح مسلم 40",
+    "brief": "ضبط اللسان والسلوك العملي حتى يكون حضورك مصدر أمان وطمأنينة للآخرين لا قلق أو أذى."
   },
   {
     "day": 8,
-    "date": "2027-01-04",
+    "date": "2027-01-08",
     "week": 2,
-    "phase": "Phase 1: Analyze",
-    "title": "The Benevolent Dictator & Domain-Expert Alignment",
-    "source": "Evals for AI Engineers Ch. 4",
-    "brief": "Why one principal domain expert must anchor ground-truth labels before scaling annotation."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "خياركم أحاسنكم أخلاقاً",
+    "title": "خياركم أحاسنكم أخلاقاً",
+    "source": "صحيح البخاري 3559 وصحيح مسلم 2321",
+    "brief": "مكانة الخُلق الحسن كمقياس حقيقي للنضج الإنساني والايماني فوق مجرد المظاهر والشعارات."
   },
   {
     "day": 9,
-    "date": "2027-01-05",
+    "date": "2027-01-09",
     "week": 2,
-    "phase": "Phase 1: Analyze",
-    "title": "Cohen's Kappa & Measuring Inter-Annotator Agreement",
-    "source": "Evals for AI Engineers Ch. 4",
-    "brief": "Statistical intuition behind chance-corrected agreement and why raw % agreement misleads."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "تواضع لربك يرفعك",
+    "title": "تواضع لربك يرفعك",
+    "source": "سورة الفرقان: 63 (وعباد الرحمن الذين يمشون على الأرض هوناً)",
+    "brief": "السكينة في المشي والحديث والتعامل مع الناس دون كبر أو تكلف أو حاجة إلى إثبات الذات."
   },
   {
     "day": 10,
-    "date": "2027-01-06",
+    "date": "2027-01-10",
     "week": 2,
-    "phase": "Phase 1: Analyze",
-    "title": "Fleiss' Kappa & Resolving Rubric Ambiguity",
-    "source": "Evals for AI Engineers Ch. 4",
-    "brief": "When annotators disagree, your rubric—not the model—is usually broken."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "ادفع بالتي هي أحسن",
+    "title": "ادفع بالتي هي أحسن",
+    "source": "سورة فصلت: 34",
+    "brief": "الارتقاء فوق ردود الفعل التلقائية ومقابلة الجفاء أو الخطأ بخلق رفيع يحوّل الخصم إلى قريب."
   },
   {
     "day": 11,
-    "date": "2027-01-07",
+    "date": "2027-01-11",
     "week": 2,
-    "phase": "Phase 1: Analyze",
-    "title": "Binary Pass/Fail vs. Likert Scales (1-5)",
-    "source": "Hamel Husain AI Evals FAQ",
-    "brief": "Why 1-5 scores collapse into meaningless 3.8 averages and how binary gates force clarity."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "إحسان الظن وترك التجسس",
+    "title": "إحسان الظن وترك التجسس",
+    "source": "سورة الحجرات: 12",
+    "brief": "حماية القلب والعلاقات من سوء التفسير والتسرع في الحكم على نوايا الآخرين."
   },
   {
     "day": 12,
-    "date": "2027-01-08",
+    "date": "2027-01-12",
     "week": 2,
-    "phase": "Phase 1: Analyze",
-    "title": "Designing High-Velocity Human Review Interfaces",
-    "source": "Evals for AI Engineers Ch. 10",
-    "brief": "Why spreadsheets kill trace review and how keyboard-first UIs 10x your error analysis speed."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "التثبت قبل نقل الأخبار",
+    "title": "التثبت قبل نقل الأخبار",
+    "source": "سورة الحجرات: 6",
+    "brief": "التدقيق والمسؤولية المعلوماتية قبل تصديق أي رواية أو مشاركتها في العمل أو المجتمع."
   },
   {
     "day": 13,
-    "date": "2027-01-09",
+    "date": "2027-01-13",
     "week": 2,
-    "phase": "Phase 1: Analyze",
-    "title": "Sampling Strategies: Random, Uncertainty & Failure-Driven",
-    "source": "Evals for AI Engineers Ch. 4",
-    "brief": "How to sample production logs intelligently when you have 100,000 traces and 30 minutes."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "برّ الوالدين والقول الكريم",
+    "title": "برّ الوالدين والقول الكريم",
+    "source": "سورة الإسراء: 23",
+    "brief": "خفض الجناح وحسن التلطف في النبرة والموقف مع الأقربين، ولا سيما عند الكبر أو الخلاف."
   },
   {
     "day": 14,
-    "date": "2027-01-10",
+    "date": "2027-01-14",
     "week": 2,
-    "phase": "Phase 1: Analyze",
-    "title": "Embedding Clustering for Unknown Unknowns & Week 2 Synthesis",
-    "source": "Evals for AI Engineers Ch. 4",
-    "brief": "Using semantic clustering to spot silent user segments and emerging failure clusters."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "الرحمة بالضعفاء والصغار والخدم",
+    "title": "الرحمة بالضعفاء والصغار والخدم",
+    "source": "صحيح البخاري 6013",
+    "brief": "رعاية كرامة كل إنسان دون النظر إلى مكانته، وممارسة الرحمة الواعية في التفاصيل الصغيرة."
   },
   {
     "day": 15,
-    "date": "2027-01-11",
+    "date": "2027-01-15",
     "week": 3,
-    "phase": "Phase 2: Measure",
-    "title": "Deterministic Code-Based Assertions First",
-    "source": "Evals for AI Engineers Ch. 5",
-    "brief": "Never use an LLM judge when regex, JSON schema, SQL parsers, or latency checks can do the job."
+    "phase": "المرحلة الأولى: حسن الخلق والتعامل اليومي",
+    "topic": "التكافل وجبر الخاطر وتفريج الكرب",
+    "title": "التكافل وجبر الخاطر وتفريج الكرب",
+    "source": "صحيح مسلم 2699",
+    "brief": "توظيف الوقت والجهد والمشورة في تخفيف عبء إنسان آخر، وكيف يعود ذلك بركة وسكينة عليك."
   },
   {
     "day": 16,
-    "date": "2027-01-12",
+    "date": "2027-01-16",
     "week": 3,
-    "phase": "Phase 2: Measure",
-    "title": "Designing Focused Binary LLM-as-a-Judge Prompts",
-    "source": "Evals for AI Engineers Ch. 5",
-    "brief": "One failure mode per judge, concrete few-shot examples, and structured critique-before-verdict."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "وقولوا للناس حسناً",
+    "title": "وقولوا للناس حسناً",
+    "source": "سورة البقرة: 83",
+    "brief": "أدب الخطاب العام واختيار الألفاظ البانية التي تصون الكرامة وتفتح مساحات التفاهم."
   },
   {
     "day": 17,
-    "date": "2027-01-13",
+    "date": "2027-01-17",
     "week": 3,
-    "phase": "Phase 2: Measure",
-    "title": "Train / Dev / Test Splits for Evaluators",
-    "source": "Evals for AI Engineers Ch. 5",
-    "brief": "How teams accidentally overfit their LLM judges to their few-shot examples—and how to prevent it."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "وقل لعبادي يقولوا التي هي أحسن",
+    "title": "وقل لعبادي يقولوا التي هي أحسن",
+    "source": "سورة الإسراء: 53",
+    "brief": "انتقاء أحسن صيغة ممكنة عند النقاش والخلاف كي لا تتحول الاختلافات البسيطة إلى قطيعة."
   },
   {
     "day": 18,
-    "date": "2027-01-14",
+    "date": "2027-01-18",
     "week": 3,
-    "phase": "Phase 2: Measure",
-    "title": "Judge Biases: Position, Verbosity & Self-Preference",
-    "source": "Eugene Yan: LLM-Evaluators",
-    "brief": "Cognitive illusions in LLM judges and architectural tricks to neutralize them."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "ولو كنت فظاً غليظ القلب لانفضوا من حولك",
+    "title": "ولو كنت فظاً غليظ القلب لانفضوا من حولك",
+    "source": "سورة آل عمران: 159",
+    "brief": "القيادة والتأثير يبدآن باللين واحتواء الناس، لا بالصرامة الجافة أو فرض الرأي بالقوة."
   },
   {
     "day": 19,
-    "date": "2027-01-15",
+    "date": "2027-01-19",
     "week": 3,
-    "phase": "Phase 2: Measure",
-    "title": "Measuring Judge Quality: TPR, TNR & Confusion Matrices",
-    "source": "Evals for AI Engineers Ch. 5",
-    "brief": "Why accuracy lies on imbalanced failure rates and why TPR/TNR are the metrics that matter."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "فليقل خيراً أو ليصمت",
+    "title": "فليقل خيراً أو ليصمت",
+    "source": "صحيح البخاري 6018 وصحيح مسلم 47",
+    "brief": "الانضباط الصوتي والذهني: وزن الكلام قبل إخراجه بين النفع الحقيقي أو الصمت الرصين."
   },
   {
     "day": 20,
-    "date": "2027-01-16",
+    "date": "2027-01-20",
     "week": 3,
-    "phase": "Phase 2: Measure",
-    "title": "The Rogan-Gladen Estimator: True Pass Rates from Imperfect Judges",
-    "source": "Evals for AI Engineers Ch. 5",
-    "brief": "How to mathematically correct raw judge pass rates and compute valid confidence intervals."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "حسن الإصغاء والتثبت في الحوار",
+    "title": "حسن الإصغاء والتثبت في الحوار",
+    "source": "سورة الزمر: 18 (الذين يستمعون القول فيتبعون أحسنه)",
+    "brief": "الاستماع الواعي الفعّال لفهم الفكرة والآخر قبل الرد، لا لمجرد التحضير لجواب دفاعي."
   },
   {
     "day": 21,
-    "date": "2027-01-17",
+    "date": "2027-01-21",
     "week": 3,
-    "phase": "Phase 2: Measure",
-    "title": "Reference-Based vs. Reference-Free Judging & Week 3 Synthesis",
-    "source": "Anthropic Prompt Eval Course",
-    "brief": "Choosing between golden answers, source-grounded rubrics, and pairwise comparisons."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "المجادلة بالتي هي أحسن",
+    "title": "المجادلة بالتي هي أحسن",
+    "source": "سورة النحل: 125",
+    "brief": "تحويل الحوارات الصعبة إلى مساحة بحث عن الحق بالحكمة والموعظة الحسنة لا بالجدل العقيم."
   },
   {
     "day": 22,
-    "date": "2027-01-18",
+    "date": "2027-01-22",
     "week": 4,
-    "phase": "Phase 2: Measure",
-    "title": "Decoupling RAG: Why End-to-End Scores Hide Retrieval Bugs",
-    "source": "Evals for AI Engineers Ch. 7",
-    "brief": "Separating retrieval quality from generator faithfulness so you actually know what to fix."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "الاعتراف بالخطأ والاعتذار الصادق",
+    "title": "الاعتراف بالخطأ والاعتذار الصادق",
+    "source": "سورة الأعراف: 23",
+    "brief": "شجاعة الرجوع إلى الحق والاعتذار الواضح دون تبرير مطوّل أو إلقاء اللوم على الآخرين."
   },
   {
     "day": 23,
-    "date": "2027-01-19",
+    "date": "2027-01-23",
     "week": 4,
-    "phase": "Phase 2: Measure",
-    "title": "Retrieval Metrics Intuition: Precision@k, Recall@k, MRR & NDCG@k",
-    "source": "Evals for AI Engineers Ch. 7",
-    "brief": "When rank position matters vs. when raw recall is king in LLM context windows."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "الشورى وتقدير عقول الآخرين",
+    "title": "الشورى وتقدير عقول الآخرين",
+    "source": "سورة الشورى: 38",
+    "brief": "إشراك الفريق والأسرة في التفكير والقرار لبناء الثقة والملكية المشتركة للنتائج."
   },
   {
     "day": 24,
-    "date": "2027-01-20",
+    "date": "2027-01-24",
     "week": 4,
-    "phase": "Phase 2: Measure",
-    "title": "Generating Hard & Adversarial Synthetic QA Datasets",
-    "source": "Evals for AI Engineers Ch. 7",
-    "brief": "Moving beyond trivial factoid questions to multi-hop, unanswerable, and contradictory queries."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "الستر وعدم التشهير بعيوب الناس",
+    "title": "الستر وعدم التشهير بعيوب الناس",
+    "source": "صحيح مسلم 2590",
+    "brief": "صيانة خصوصية الآخرين وأخطائهم، والفصل الواعي بين تصحيح السلوك وكشف العيب."
   },
   {
     "day": 25,
-    "date": "2027-01-21",
+    "date": "2027-01-25",
     "week": 4,
-    "phase": "Phase 2: Measure",
-    "title": "Chunking, Hybrid Search & Reranker Ablations",
-    "source": "Evals for AI Engineers Ch. 7",
-    "brief": "Running disciplined A/B experiments across chunk sizes, BM25+dense fusion, and cross-encoders."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "العفو والصفح الجميل",
+    "title": "العفو والصفح الجميل",
+    "source": "سورة الحجر: 85",
+    "brief": "التخلي عن حمل الضغائن والمحاسبة الصغيرة من أجل سلامة القلب واستمرار المودة."
   },
   {
     "day": 26,
-    "date": "2027-01-22",
+    "date": "2027-01-26",
     "week": 4,
-    "phase": "Phase 2: Measure",
-    "title": "Evaluating Faithfulness, Groundedness & Citation Accuracy",
-    "source": "Evals for AI Engineers Ch. 7",
-    "brief": "Catching subtle hallucinations where every claim sounds plausible yet contradicts the source."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "تجنب السخرية والتنابز بالألقاب",
+    "title": "تجنب السخرية والتنابز بالألقاب",
+    "source": "سورة الحجرات: 11",
+    "brief": "احترام مشاعر الآخرين في المزاح والنقد، والابتعاد عن كل لفظ ينتقص من كرامة أحد."
   },
   {
     "day": 27,
-    "date": "2027-01-23",
+    "date": "2027-01-27",
     "week": 4,
-    "phase": "Phase 2: Measure",
-    "title": "Evaluating Vision & Structured Document Extraction Pipelines",
-    "source": "Production Extraction Patterns",
-    "brief": "Field-level Precision/Recall/F1, numeric tolerance gates, and table topology accuracy for complex PDFs."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "إصلاح ذات البين",
+    "title": "إصلاح ذات البين",
+    "source": "سورة الحجرات: 10",
+    "brief": "المبادرة الهادئة لتقريب وجهات النظر وإطفاء التوتر بين الزملاء أو أفراد الأسرة."
   },
   {
     "day": 28,
-    "date": "2027-01-24",
+    "date": "2027-01-28",
     "week": 4,
-    "phase": "Phase 2: Measure",
-    "title": "Handling Schema Drift & Missing Values in Extraction + Week 4 Synthesis",
-    "source": "Production Extraction Patterns",
-    "brief": "Evaluating abstention (correctly returning null) vs. hallucinated numbers in financial/regulatory docs."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "حب الخير للآخرين كما تحبه لنفسك",
+    "title": "حب الخير للآخرين كما تحبه لنفسك",
+    "source": "صحيح البخاري 13 وصحيح مسلم 45",
+    "brief": "تجاوز روح المقارنة والحسد نحو الفرح الصادق بنجاح الزملاء ودعم تقدمهم."
   },
   {
     "day": 29,
-    "date": "2027-01-25",
+    "date": "2027-01-29",
     "week": 5,
-    "phase": "Phase 2: Measure",
-    "title": "Turn-Level vs. Session-Level Evaluation",
-    "source": "Evals for AI Engineers Ch. 6",
-    "brief": "Why a chatbot can pass every single turn yet fail the user's overall goal."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "حفظ السر وأمانة المجالس",
+    "title": "حفظ السر وأمانة المجالس",
+    "source": "سورة المؤمنون: 8",
+    "brief": "احترام ما يُؤتمن عليه في الحوارات الخاصة والاجتماعات باعتباره عهداً لا يُفرّط فيه."
   },
   {
     "day": 30,
-    "date": "2027-01-26",
+    "date": "2027-01-30",
     "week": 5,
-    "phase": "Phase 2: Measure",
-    "title": "Measuring Conversational Memory & Instruction Retention",
-    "source": "Evals for AI Engineers Ch. 6",
-    "brief": "Detecting system-prompt decay, persona drift, and forgotten constraints after turn 5."
+    "phase": "المرحلة الثانية: فن التواصل والإنصات وبناء العلاقات",
+    "topic": "المعاشرة بالمعروف وحسن التقدير",
+    "title": "المعاشرة بالمعروف وحسن التقدير",
+    "source": "سورة النساء: 19",
+    "brief": "الوفاء، والامتنان الصريح، واللطف المستمر مع شريك الحياة والأسرة ورفقاء الطريق."
   },
   {
     "day": 31,
-    "date": "2027-01-27",
+    "date": "2027-01-31",
     "week": 5,
-    "phase": "Phase 2: Measure",
-    "title": "Building Persona-Driven LLM User Simulators",
-    "source": "Evals for AI Engineers Ch. 6",
-    "brief": "Designing realistic simulated users (impatient, vague, adversarial) to stress-test multi-turn flows."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "إنما الأعمال بالنيات",
+    "title": "إنما الأعمال بالنيات",
+    "source": "صحيح البخاري 1 وصحيح مسلم 1907",
+    "brief": "ربط العمل اليومي والمهام المهنية بنية صالحة تمنح السعي معنىً وتُصفي الدوافع."
   },
   {
     "day": 32,
-    "date": "2027-01-28",
+    "date": "2027-02-01",
     "week": 5,
-    "phase": "Phase 2: Measure",
-    "title": "Preventing Simulator Collapse & Unrealistic Politeness",
-    "source": "Evals for AI Engineers Ch. 6",
-    "brief": "Why naive LLM simulators act too helpful and how to inject real-world messiness."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "أداء الأمانات إلى أهلها",
+    "title": "أداء الأمانات إلى أهلها",
+    "source": "سورة النساء: 58",
+    "brief": "الوفاء بالمسؤوليات والبيانات والمواعيد والسلطة المؤتمنة بأعلى درجات النزاهة."
   },
   {
     "day": 33,
-    "date": "2027-01-29",
+    "date": "2027-02-02",
     "week": 5,
-    "phase": "Phase 2: Measure",
-    "title": "Perturbation Testing: Typos, Ambiguity & Mid-Stream Pivots",
-    "source": "Evals for AI Engineers Ch. 6",
-    "brief": "Measuring robustness when users contradict themselves or switch languages/topics mid-session."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "الإتقان والجودة في كل عمل",
+    "title": "الإتقان والجودة في كل عمل",
+    "source": "صحيح (الألباني في السلسلة الصحيحة 1113)",
+    "brief": "الاهتمام بالتفاصيل الدقيقة وإخراج العمل بأفضل صورة متقنة استشعاراً لحب الله للإتقان."
   },
   {
     "day": 34,
-    "date": "2027-01-30",
+    "date": "2027-02-03",
     "week": 5,
-    "phase": "Phase 2: Measure",
-    "title": "Length Stratification & Context-Window Degradation",
-    "source": "Chip Huyen AI Engineering Ch. 3-4",
-    "brief": "Why aggregate pass rates hide cliff-edge failures on long conversations and large contexts."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "القوي الأمين: الكفاءة والنزاهة معاً",
+    "title": "القوي الأمين: الكفاءة والنزاهة معاً",
+    "source": "سورة القصص: 26",
+    "brief": "التوازن الجوهري بين المهارة العالية والضمير الحي عند أداء الوظيفة أو اختيار المتعاونين."
   },
   {
     "day": 35,
-    "date": "2027-01-31",
+    "date": "2027-02-04",
     "week": 5,
-    "phase": "Phase 2: Measure",
-    "title": "Evaluating Multi-Turn Clarification & Escalation + Week 5 Synthesis",
-    "source": "Evals for AI Engineers Ch. 6",
-    "brief": "Scoring when an assistant should ask a clarifying question vs. answer directly vs. hand off."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "الوفاء بالعهود والعقود",
+    "title": "الوفاء بالعهود والعقود",
+    "source": "سورة المائدة: 1",
+    "brief": "احترام الكلمة المكتوبة والشفوية والالتزام الصارم بالاتفاقات والمواعيد النهائية."
   },
   {
     "day": 36,
-    "date": "2027-02-01",
+    "date": "2027-02-05",
     "week": 6,
-    "phase": "Phase 3: Agents",
-    "title": "Why Agent Evaluation Is Fundamentally Different",
-    "source": "Evals for AI Engineers Ch. 8",
-    "brief": "Non-deterministic trajectories, cascading errors, and the impossibility of single-turn grading."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "العدل وإن كان على نفسك",
+    "title": "العدل وإن كان على نفسك",
+    "source": "سورة النساء: 135",
+    "brief": "الإنصاف في تقييم العمل والناس والأرقام دون محاباة أو انحياز شخصي."
   },
   {
     "day": 37,
-    "date": "2027-02-02",
+    "date": "2027-02-06",
     "week": 6,
-    "phase": "Phase 3: Agents",
-    "title": "The 4-Stage Tool-Use Evaluation Framework",
-    "source": "Evals for AI Engineers Ch. 8",
-    "brief": "Separating Tool Selection, Argument Generation, Execution, and Output Handling."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "الصدق في القول والعمل",
+    "title": "الصدق في القول والعمل",
+    "source": "صحيح البخاري 6094 وصحيح مسلم 2607",
+    "brief": "الشفافية المهنية عند عرض النتائج أو العوائق أو الأخطاء دون تجميل زائف."
   },
   {
     "day": 38,
-    "date": "2027-02-03",
+    "date": "2027-02-07",
     "week": 6,
-    "phase": "Phase 3: Agents",
-    "title": "Evaluating Trajectory Efficiency vs. Final Outcome",
-    "source": "DeepLearning.AI Agent Evals",
-    "brief": "When an agent reaches the right answer via 12 wasteful tool calls—and how to grade path quality."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "استثمار الوقت وتحمل المسؤولية",
+    "title": "استثمار الوقت وتحمل المسؤولية",
+    "source": "سورة العصر: 1-3",
+    "brief": "حماية الوقت من المشتتات وتوجيهه نحو عمل صالح مثمر وتواصٍ بالحق والصبر."
   },
   {
     "day": 39,
-    "date": "2027-02-04",
+    "date": "2027-02-08",
     "week": 6,
-    "phase": "Phase 3: Agents",
-    "title": "OpenTelemetry Tracing & Span Anatomy for Agents",
-    "source": "Arize Phoenix / Langfuse Docs",
-    "brief": "Structuring parent-child spans for LLM calls, retrievers, and tools so debugging takes seconds."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "الإخلاص في الرقابة الذاتية",
+    "title": "الإخلاص في الرقابة الذاتية",
+    "source": "صحيح مسلم 8 (حديث جبريل: مقام الإحسان)",
+    "brief": "أن تعمل وكأنك تراقب جودة عملك أمام الله لا أمام المدير أو لوحة المتابعة فقط."
   },
   {
     "day": 40,
-    "date": "2027-02-05",
+    "date": "2027-02-09",
     "week": 6,
-    "phase": "Phase 3: Agents",
-    "title": "Transition Failure Heatmaps: Finding Systemic Bottlenecks",
-    "source": "Evals for AI Engineers Ch. 8",
-    "brief": "Mapping state-to-state failure transitions to pinpoint where multi-step agents break most often."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "تجنب التطفيف والتقصير الخفي",
+    "title": "تجنب التطفيف والتقصير الخفي",
+    "source": "سورة المطففين: 1-3",
+    "brief": "مراجعة ما نأخذه من حقوق مقابل ما نقدمه فعلاً من جهد وجودة وأمانة في الساعات المدفوعة."
   },
   {
     "day": 41,
-    "date": "2027-02-06",
+    "date": "2027-02-10",
     "week": 6,
-    "phase": "Phase 3: Agents",
-    "title": "Mocking Environments & Deterministic Sandbox Testing",
-    "source": "Anthropic Engineering Blog",
-    "brief": "How to test side-effectful agents (SQL, email, APIs) safely without mutating production state."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "الحكمة في وضع الشيء في موضعه",
+    "title": "الحكمة في وضع الشيء في موضعه",
+    "source": "سورة البقرة: 269",
+    "brief": "ترتيب الأولويات واتخاذ القرارات المبنية على بصيرة وتوازن بين السرعة والدقة."
   },
   {
     "day": 42,
-    "date": "2027-02-07",
+    "date": "2027-02-11",
     "week": 6,
-    "phase": "Phase 3: Agents",
-    "title": "Evaluating Multi-Agent Handoffs & Loops + Week 6 Synthesis",
-    "source": "Anthropic: Building Effective Agents",
-    "brief": "Catching infinite loops, context loss across sub-agents, and premature termination."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "المبادرة الفاعلة وإعمار الأرض",
+    "title": "المبادرة الفاعلة وإعمار الأرض",
+    "source": "سورة هود: 61",
+    "brief": "رؤية دورك اليومي جزءاً من رسالة الإصلاح والبناء لا مجرد إنجاز روتيني عابر."
   },
   {
     "day": 43,
-    "date": "2027-02-08",
+    "date": "2027-02-12",
     "week": 7,
-    "phase": "Phase 4: Production",
-    "title": "Offline Golden Sets vs. Online Production Monitoring",
-    "source": "Evals for AI Engineers Ch. 9",
-    "brief": "Why pre-launch evals are only half the loop and how production traffic feeds back into golden sets."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "الاعتراف بفضل الآخرين وعدم بخسهم",
+    "title": "الاعتراف بفضل الآخرين وعدم بخسهم",
+    "source": "سورة الشعراء: 183",
+    "brief": "إعطاء كل ذي حق حقه في الفضل والتقدير والثناء أمام الفريق والإدارة."
   },
   {
     "day": 44,
-    "date": "2027-02-09",
+    "date": "2027-02-13",
     "week": 7,
-    "phase": "Phase 4: Production",
-    "title": "Wiring CI/CD Regression Gates Without Slowing Engineers Down",
-    "source": "Evals for AI Engineers Ch. 9",
-    "brief": "Designing fast PR smoke suites (<2 min) vs. nightly deep evaluation runs in GitHub Actions."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "النصح بالحق مع الصبر على التغيير",
+    "title": "النصح بالحق مع الصبر على التغيير",
+    "source": "سورة لقمان: 17",
+    "brief": "تقديم الملاحظات المهنية الصريحة بجرأة هادئة وصبر واقعي على وتيرة التحسن."
   },
   {
     "day": 45,
-    "date": "2027-02-10",
+    "date": "2027-02-14",
     "week": 7,
-    "phase": "Phase 4: Production",
-    "title": "Automated Security Red-Teaming: Prompt Injection & Jailbreaks",
-    "source": "Promptfoo Red-Team Guide",
-    "brief": "Systematic adversarial probing for direct/indirect prompt injection and data exfiltration."
+    "phase": "المرحلة الثالثة: الأمانة والإتقان في العمل والمسؤولية",
+    "topic": "العمل المؤسسي والتعاون على البر",
+    "title": "العمل المؤسسي والتعاون على البر",
+    "source": "سورة المائدة: 2",
+    "brief": "توحيد الجهود حول القيمة المشتركة والنفع الحقيقي لا حول التنافس السلبي."
   },
   {
     "day": 46,
-    "date": "2027-02-11",
+    "date": "2027-02-15",
     "week": 7,
-    "phase": "Phase 4: Production",
-    "title": "Input & Output Guardrails: Latency vs. Safety Trade-Offs",
-    "source": "Evals for AI Engineers Ch. 9",
-    "brief": "When to run deterministic PII/schema filters, lightweight classifiers, or async shadow checks."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "لا تغضب: إدارة الانفعال في لحظته",
+    "title": "لا تغضب: إدارة الانفعال في لحظته",
+    "source": "صحيح البخاري 6116",
+    "brief": "الوقفة الواعية بين المثير والاستجابة لحماية القرار والعلاقة من تهور اللحظة."
   },
   {
     "day": 47,
-    "date": "2027-02-12",
+    "date": "2027-02-16",
     "week": 7,
-    "phase": "Phase 4: Production",
-    "title": "Detecting Judge Drift & Model Upgrade Regressions",
-    "source": "Evals for AI Engineers Ch. 9",
-    "brief": "Why silent provider updates shift behavior and how canary datasets catch drift early."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "القوي من يملك نفسه عند الغضب",
+    "title": "القوي من يملك نفسه عند الغضب",
+    "source": "صحيح البخاري 6114 وصحيح مسلم 2609",
+    "brief": "إعادة تعريف القوة الحقيقية بأنها القدرة على الهدوء وضبط النفس في أشد المواقف ضغطاً."
   },
   {
     "day": 48,
-    "date": "2027-02-13",
+    "date": "2027-02-17",
     "week": 7,
-    "phase": "Phase 4: Production",
-    "title": "Quality-Cost-Latency Pareto Frontiers",
-    "source": "Chip Huyen AI Engineering Ch. 4",
-    "brief": "Using evaluation data to prove when a distilled/smaller model matches a frontier model at 10x lower cost."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "والكاظمين الغيظ والعافين عن الناس",
+    "title": "والكاظمين الغيظ والعافين عن الناس",
+    "source": "سورة آل عمران: 134",
+    "brief": "التدرج التربوي من كظم الغيظ إلى العفو ثم الإحسان لشفاء الصدر من ثقل الاستياء."
   },
   {
     "day": 49,
-    "date": "2027-02-14",
+    "date": "2027-02-18",
     "week": 7,
-    "phase": "Phase 4: Production",
-    "title": "Statistical Significance & Confidence Intervals for Ship Decisions",
-    "source": "Chip Huyen AI Engineering Ch. 3-4",
-    "brief": "Using bootstrap CIs and McNemar's test so you stop shipping random noise as 'improvements'."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "إن مع العسر يسراً",
+    "title": "إن مع العسر يسراً",
+    "source": "سورة الشرح: 5-6",
+    "brief": "توسيع الأفق في أوقات الأزمات والضغوط مع اليقين بأن المخرج يُولد في قلب الشدة."
   },
   {
     "day": 50,
-    "date": "2027-02-15",
+    "date": "2027-02-19",
     "week": 8,
-    "phase": "Phase 4: Capstone",
-    "title": "The Complete AI Evaluation Flywheel Architecture",
-    "source": "Evals for AI Engineers Ch. 10",
-    "brief": "Connecting logging, human review, golden sets, calibrated judges, CI/CD, and online alerts."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "استعن بالله ولا تعجز",
+    "title": "استعن بالله ولا تعجز",
+    "source": "صحيح مسلم 2664",
+    "brief": "الجمع بين التوكل القلبي الصادق والعمل الذكي الجاد دون استسلام للعجز أو الندم."
   },
   {
     "day": 51,
-    "date": "2027-02-16",
+    "date": "2027-02-20",
     "week": 8,
-    "phase": "Phase 4: Capstone",
-    "title": "Benchmark Saturation & Public Leaderboard Illusions",
-    "source": "Chip Huyen AI Engineering Ch. 3",
-    "brief": "Why MMLU/HumanEval scores rarely predict performance on your proprietary domain data."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "فإن بعد الفرج شكراً ورضا",
+    "title": "فإن بعد الفرج شكراً ورضا",
+    "source": "سورة إبراهيم: 7",
+    "brief": "ممارسة الامتنان اليومي للنعم المعتادة كوسيلة قرآنية لحفظ التوازن وزيادة البركة."
   },
   {
     "day": 52,
-    "date": "2027-02-17",
+    "date": "2027-02-21",
     "week": 8,
-    "phase": "Phase 4: Capstone",
-    "title": "Comparative Evaluation, Bradley-Terry & Arena Elo",
-    "source": "Chip Huyen AI Engineering Ch. 4",
-    "brief": "When pairwise head-to-head preferences beat absolute rubrics—and their statistical blind spots."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "ألا بذكر الله تطمئن القلوب",
+    "title": "ألا بذكر الله تطمئن القلوب",
+    "source": "سورة الرعد: 28",
+    "brief": "العودة الدورية إلى السكينة الداخلية وسط ضجيج الإشعارات وضغوط العمل المستمرة."
   },
   {
     "day": 53,
-    "date": "2027-02-18",
+    "date": "2027-02-22",
     "week": 8,
-    "phase": "Phase 4: Capstone",
-    "title": "Evaluating High-Stakes Regulated AI (Finance & Risk)",
-    "source": "Production Risk Governance",
-    "brief": "Audit trails, reproducibility, human-in-the-loop sign-off, and conservative false-negative control."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "السكينة والطمأنينة في اتخاذ القرار",
+    "title": "السكينة والطمأنينة في اتخاذ القرار",
+    "source": "سورة التوبة: 40 (لا تحزن إن الله معنا)",
+    "brief": "استحضار المعية الإلهية لإزالة التشتت والخوف عند مواجهة المجهول والتحديات الكبرى."
   },
   {
     "day": 54,
-    "date": "2027-02-19",
+    "date": "2027-02-23",
     "week": 8,
-    "phase": "Phase 4: Capstone",
-    "title": "Human Feedback Loops: Turning Thumbs Up/Down into Signal",
-    "source": "Evals for AI Engineers Ch. 10",
-    "brief": "Capturing implicit signals (edits, retries, abandonments) when users ignore rating buttons."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "التفريق بين ما تملك وما لا تملك",
+    "title": "التفريق بين ما تملك وما لا تملك",
+    "source": "سورة التغابن: 11",
+    "brief": "الرضا الهادئ بأقدار الله مع بذل أقصى ما في الوسع في دائرة الاختيار والعمل."
   },
   {
     "day": 55,
-    "date": "2027-02-20",
+    "date": "2027-02-24",
     "week": 8,
-    "phase": "Phase 4: Capstone",
-    "title": "Evaluating Prompts vs. Fine-Tuning vs. Architecture Changes",
-    "source": "Evals for AI Engineers Ch. 10",
-    "brief": "Using error-taxonomy breakdowns to justify when fine-tuning is actually worth the investment."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "التدرج والثبات على القليل الدائم",
+    "title": "التدرج والثبات على القليل الدائم",
+    "source": "صحيح البخاري 6464 وصحيح مسلم 783",
+    "brief": "أهمية الاستمرارية الهادئة في العادات الحسنة بدلاً من الحماس المؤقت المنقطع."
   },
   {
     "day": 56,
-    "date": "2027-02-21",
+    "date": "2027-02-25",
     "week": 8,
-    "phase": "Phase 4: Capstone",
-    "title": "Building an Eval-First Engineering Culture",
-    "source": "Evals for AI Engineers Ch. 10",
-    "brief": "Getting PMs, domain experts, and engineers to actually look at data every single week."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "التوسط والاعتدال في كل أمر",
+    "title": "التوسط والاعتدال في كل أمر",
+    "source": "سورة الفرقان: 67",
+    "brief": "التوازن الصحي بين العمل والراحة، وبين الطموح والرضا، وبين الحقوق والواجبات."
   },
   {
     "day": 57,
-    "date": "2027-02-22",
+    "date": "2027-02-26",
     "week": 9,
-    "phase": "Phase 4: Capstone",
-    "title": "Capstone Blueprint: Scoping an End-to-End Eval Case Study",
-    "source": "Capstone Synthesis",
-    "brief": "Designing a crisp before/after portfolio narrative backed by error taxonomies and calibrated CIs."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "الزهد في المقارنات والرضا بما قُسم",
+    "title": "الزهد في المقارنات والرضا بما قُسم",
+    "source": "سورة طه: 131",
+    "brief": "تحرير الذهن من استنزاف المقارنة بالآخرين والتركيز على رحلتك الفريدة ونعمتك الخاصة."
   },
   {
     "day": 58,
-    "date": "2027-02-23",
+    "date": "2027-02-27",
     "week": 9,
-    "phase": "Phase 4: Capstone",
-    "title": "Designing Executive Eval Dashboards That Drive Decisions",
-    "source": "Capstone Synthesis",
-    "brief": "Translating TPR/TNR, failure rates, and unit economics into metrics leadership trusts."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "الدعاء سلاح الروح والتواضع",
+    "title": "الدعاء سلاح الروح والتواضع",
+    "source": "سورة غافر: 60",
+    "brief": "الاعتراف بحدود القوة البشرية وتحويل الهموم إلى مناجاة صافية تجلب الطمأنينة."
   },
   {
     "day": 59,
-    "date": "2027-02-24",
+    "date": "2027-02-28",
     "week": 9,
-    "phase": "Phase 4: Capstone",
-    "title": "Senior AI Eval System Design Interview Scenarios",
-    "source": "Mastery Synthesis",
-    "brief": "How to architect an evaluation strategy live on a whiteboard for RAG, extraction, and agents."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "محاسبة النفس بلطف ووعي",
+    "title": "محاسبة النفس بلطف ووعي",
+    "source": "سورة الحشر: 18",
+    "brief": "مراجعة اليوم بصدق: ما الذي أحسنت فيه وما الذي سأصححه غداً دون جلد ذات قاسٍ."
   },
   {
     "day": 60,
-    "date": "2027-02-25",
+    "date": "2027-03-01",
     "week": 9,
-    "phase": "Phase 4: Capstone",
-    "title": "Final Synthesis: Your Personal AI Evaluation Playbook",
-    "source": "Mastery Synthesis",
-    "brief": "Distilling 60 days of mental models into a timeless one-page architectural checklist."
+    "phase": "المرحلة الرابعة: الصبر والحلم والاتزان النفسي",
+    "topic": "حصاد الستين يوماً: الثبات وحسن العاقبة",
+    "title": "حصاد الستين يوماً: الثبات وحسن العاقبة",
+    "source": "سورة هود: 112 (فاستقم كما أمرت)",
+    "brief": "تحويل هذه المبادئ اليومية إلى بوصلة حياة مستمرة في القلب والبيت والعمل."
   }
 ]

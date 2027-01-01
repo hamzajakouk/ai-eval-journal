@@ -1,7 +1,9 @@
 {
-  "name": "The AI Eval Morning Journal",
-  "short_name": "Eval Journal",
-  "description": "60-Day Caf\u00e9-Style Daily Briefing on AI Evaluation",
+  "name": "المجلة الصباحية | من هدي القرآن والسنة",
+  "short_name": "المجلة الصباحية",
+  "description": "رحلة 60 يوماً في المبادئ القرآنية والأخلاق النبوية وتطبيقها اليومي في العمل والحياة",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F7F3E9",
